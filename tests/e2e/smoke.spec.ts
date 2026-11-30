@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const ROUTES = ["/", "/playground", "/network", "/how-it-works"] as const;
+const ROUTES = ["/", "/playground", "/network", "/how-it-works", "/privacy", "/terms"] as const;
 
-test.describe("smoke, layout, and accessibility", () => {
+test.describe("smoke, layout, SEO, and accessibility", () => {
   for (const route of ROUTES) {
     test(`renders ${route} cleanly without errors, overflow, or WCAG AA violations`, async ({
       page,
@@ -49,12 +49,52 @@ test.describe("smoke, layout, and accessibility", () => {
     });
   }
 
-  test("health API returns 200 ok", async ({ request }) => {
-    const res = await request.get("/api/health");
-    expect(res.status()).toBe(200);
-    const body = await res.json();
-    expect(body.ok).toBe(true);
-    expect(body.service).toBe("aegisflood");
+  test("health endpoint, OpenAPI spec, llms.txt, robots.txt, sitemap.xml, and real 404 work", async ({
+    request,
+  }) => {
+    const healthRes = await request.get("/api/health");
+    expect(healthRes.status()).toBe(200);
+    const health = (await healthRes.json()) as { status?: string; ok?: boolean; service?: string };
+    expect(["ok", "healthy"]).toContain(health.status);
+    expect(health.ok).toBe(true);
+    expect(health.service).toBe("aegisflood");
+
+    const openapiRes = await request.get("/api/openapi.json");
+    expect(openapiRes.status()).toBe(200);
+    const spec = (await openapiRes.json()) as { openapi?: string };
+    expect(spec.openapi).toBe("3.1.0");
+
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).not.toMatch(/^Disallow:\s*\/\s*$/m);
+    expect(robotsTxt).toContain("GPTBot");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    expect(await llmsRes.text()).toContain("# AegisFlood");
+
+    const notFoundRes = await request.get("/definitely-not-a-page-404-check");
+    expect(notFoundRes.status()).toBe(404);
+  });
+
+  test("footer renders dynamic year, author/support/legal links, and live system status", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const footer = page.locator("footer");
+    await expect(footer).toBeVisible();
+    await expect(footer).toContainText(String(new Date().getFullYear()));
+    await expect(footer.locator('a[href^="https://tanisheesh.in"]')).toBeVisible();
+    await expect(footer.locator('a[href^="https://github.com/sponsors/tanisheesh"]')).toBeVisible();
+    await expect(footer.locator('a[href^="https://buymeacoffee.com/tanisheesh"]')).toBeVisible();
+    await expect(footer.locator('a[href="/api-docs"]')).toBeVisible();
+    await expect(footer.locator('a[href="/privacy"]')).toBeVisible();
+    await expect(footer.locator('a[href="/terms"]')).toBeVisible();
+    await expect(footer).toContainText(/All Systems Functional/i);
   });
 
   test("playground interactive Kalman debris rejection, OTA flash, and CAP broadcast work", async ({
@@ -62,16 +102,13 @@ test.describe("smoke, layout, and accessibility", () => {
   }) => {
     await page.goto("/playground", { waitUntil: "networkidle" });
 
-    // Inject floating timber debris spike on NODE-03
     await page.getByRole("button", { name: /SONAR DEBRIS SPIKE/i }).click();
     await expect(page.getByText(/DEBRIS SPIKE DETECTED/i)).toBeVisible();
 
-    // Flash OTA firmware constants
     await page.getByRole("tab", { name: /C\+\+ PATCHER/i }).click();
     await page.getByRole("button", { name: /FLASH OTA FIRMWARE/i }).click();
     await expect(page.getByRole("status")).toContainText(/FLASHED ESP32-S3 OTA/i);
 
-    // Dispatch simulated CAP v1.2 bulletin via /api/telegram
     await page.getByRole("tab", { name: /CAP & TELEGRAM/i }).click();
     await page.getByRole("button", { name: /DISPATCH CAP \/ TELEGRAM ALERT/i }).click();
     await expect(page.getByRole("status")).toContainText(/SIMULATED_CAP_BROADCAST/i);

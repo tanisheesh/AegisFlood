@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getHealth } from "@/app/api/health/route";
+import { GET as getOpenApi } from "@/app/api/openapi.json/route";
 import { POST as postTelegram } from "@/app/api/telegram/route";
+import { GET as getApiDocs } from "@/app/api-docs/route";
+import { GET as getIndexNowKey } from "@/app/indexnow-key.txt/route";
+import { GET as getLlmsTxt } from "@/app/llms.txt/route";
 import { resetTelegramRateLimitStore, TELEGRAM_RATE_LIMIT_MAX } from "@/lib/telegram-schema";
 
 const VALID_TOKEN = "123456789:AAH_test_token_value_1234567890abcd";
@@ -18,13 +22,68 @@ function makeJsonRequest(body: unknown, ip = "203.0.113.10"): Request {
 }
 
 describe("GET /api/health", () => {
-  it("returns 200 with service health metadata", async () => {
+  it("returns 200 with standard health contract and no-store caching", async () => {
     const res = await getHealth();
     expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("no-store");
     const data = await res.json();
+    expect(data.status).toBe("ok");
     expect(data.ok).toBe(true);
     expect(data.service).toBe("aegisflood");
+    expect(data.checks).toEqual({ app: "ok" });
+    expect(typeof data.uptimeSeconds).toBe("number");
     expect(typeof data.timestamp).toBe("string");
+  });
+});
+
+describe("OpenAPI, API Docs, llms.txt & IndexNow routes", () => {
+  const originalIndexNowKey = process.env.INDEXNOW_KEY;
+
+  afterEach(() => {
+    if (originalIndexNowKey === undefined) {
+      delete process.env.INDEXNOW_KEY;
+    } else {
+      process.env.INDEXNOW_KEY = originalIndexNowKey;
+    }
+  });
+
+  it("serves OpenAPI 3.1 JSON spec documenting /api/health and /api/telegram", async () => {
+    const res = await getOpenApi();
+    expect(res.status).toBe(200);
+    const spec = await res.json();
+    expect(spec.openapi).toBe("3.1.0");
+    expect(spec.paths["/api/health"]).toBeDefined();
+    expect(spec.paths["/api/telegram"]).toBeDefined();
+  });
+
+  it("serves Scalar interactive HTML docs at /api-docs", async () => {
+    const res = getApiDocs();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("text/html");
+    const html = await res.text();
+    expect(html).toContain("/api/openapi.json");
+    expect(html).toContain("@scalar/api-reference");
+  });
+
+  it("serves AI search markdown index at /llms.txt", async () => {
+    const res = getLlmsTxt();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("text/plain");
+    const text = await res.text();
+    expect(text).toContain("# AegisFlood");
+    expect(text).toContain("/playground");
+    expect(text).toContain("/api-docs");
+  });
+
+  it("returns 404 for /indexnow-key.txt when unset and 200 with key when configured", async () => {
+    delete process.env.INDEXNOW_KEY;
+    const missingRes = getIndexNowKey();
+    expect(missingRes.status).toBe(404);
+
+    process.env.INDEXNOW_KEY = "test-indexnow-key-12345";
+    const presentRes = getIndexNowKey();
+    expect(presentRes.status).toBe(200);
+    expect(await presentRes.text()).toBe("test-indexnow-key-12345");
   });
 });
 
