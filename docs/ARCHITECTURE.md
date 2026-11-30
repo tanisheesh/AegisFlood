@@ -261,11 +261,13 @@ erDiagram
 
 | Method | Route | Auth & Validation | Rate Limit | Request / Params | Responses (`2xx` / `4xx` / `5xx`) |
 |---|---|---|---|---|---|
-| `GET` | `/api/health` | Public | None | `—` | `200 { ok: true, service: "aegisflood", version, timestamp }` |
+| `GET` | `/api/health` | Public (`Cache-Control: no-store`) | None | `—` | `200 { status: "ok", ok: true, service, version, uptimeSeconds, timestamp, checks }` · `503` if degraded |
+| `GET` | `/api/openapi.json` | Public | CDN cached (`300s`) | `—` | `200 application/json` (OpenAPI 3.1.0 spec) |
+| `GET` | `/api-docs` | Public | CDN cached (`300s`) | `—` | `200 text/html` (Scalar interactive API reference) |
 | `POST` | `/api/telegram` | Zod (`telegramDispatchSchema`) · optional `botToken` + `chatId` (body or server env) | `10 req / 60s` per IP (sliding window) | JSON `{ botToken?, chatId?, message? }` (`message <= 4,096` chars) | `200` (`SIMULATED_CAP_BROADCAST` \| `LIVE_TELEGRAM_PUSH`) · `400` (`INVALID_JSON` \| `VALIDATION_ERROR`) · `429` (`RATE_LIMITED` + `Retry-After`) · `502` (`TELEGRAM_API_ERROR` \| `UPSTREAM_ERROR`) · `504` (`TELEGRAM_TIMEOUT`) |
-| `GET` | `/`, `/playground`, `/network`, `/how-it-works` | Public | CDN cached | Static Next.js App Router pages | `200 text/html` |
+| `GET` | `/`, `/playground`, `/network`, `/how-it-works`, `/privacy`, `/terms` | Public | CDN cached | Static Next.js App Router pages | `200 text/html` (unknown routes return real HTTP `404` via `not-found.tsx`) |
 | `GET` | `/opengraph-image`, `/twitter-image`, `/apple-icon`, `/icon.svg` | Public | CDN cached | Dynamic `ImageResponse` / static SVG | `200 image/png` or `image/svg+xml` |
-| `GET` | `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml` | Public | CDN cached | Metadata routes (`site-config.ts`) | `200` JSON / text / XML |
+| `GET` | `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/indexnow-key.txt` | Public | CDN cached | SEO, AI search & IndexNow metadata routes | `200` JSON / text / XML (`404` on `/indexnow-key.txt` when `INDEXNOW_KEY` unset) |
 
 ---
 

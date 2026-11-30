@@ -1,23 +1,25 @@
 # Contributing to AegisFlood
 
-Thanks for taking the time to contribute! Bug reports, fixes, docs improvements and feature ideas are all welcome.
+Thanks for helping improve **AegisFlood**! Bug reports, focused fixes, tests, accessibility improvements, and documentation updates are always welcome.
+
+> [!IMPORTANT]
+> Before writing code, read [`AGENTS.md`](AGENTS.md) for this repo's exact code style, UI, security, and testing rules, and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) to see where modules live.
+> For security issues, **do not** open a public issue — report privately via [`SECURITY.md`](SECURITY.md).
 
 ---
 
-## Before you start
+## Before You Start
 
-- **Found a bug?** Open a [bug report](../../issues/new?template=bug_report.yml). Search existing issues first.
-- **Have an idea?** Open a [feature request](../../issues/new?template=feature_request.yml) before writing code, so we can agree on the approach.
-- **Found a security issue?** Don't open a public issue. Follow [SECURITY.md](SECURITY.md).
-- Small fixes (typos, docs, obvious bugs) can go straight to a pull request.
-
-By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Found a bug?** Search existing issues first, then open a [bug report](../../issues/new?template=bug_report.yml).
+- **Proposing a feature or refactor?** Open a [feature request](../../issues/new?template=feature_request.yml) first so we align on scope and architecture before you invest time.
+- **Small fixes** (typos, docs, broken links, isolated bugs with a regression test) can go straight to a pull request.
+- Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 
-## Local setup
+## Local Development
 
-Full instructions are in [docs/SETUP.md](docs/SETUP.md). Short version:
+Full environment setup, env vars, and troubleshooting live in [`docs/SETUP.md`](docs/SETUP.md). Quick summary:
 
 ```bash
 git clone https://github.com/tanisheesh/AegisFlood
@@ -29,34 +31,65 @@ pnpm run dev
 
 ---
 
-## Workflow
+## Development Workflow
 
-1. **Fork** the repo and create a branch from `main`:
+1. **Create a focused branch** from `main` (one logical change per PR):
 
    | Branch prefix | Use for |
    |---|---|
-   | `feat/` | new feature, e.g. `feat/dem-contour-overlay` |
-   | `fix/` | bug fix, e.g. `fix/kalman-covariance-reset` |
-   | `docs/` | documentation only |
-   | `chore/` | tooling, config, dependencies |
-   | `refactor/` | code change with no behaviour change |
+   | `feat/` | New feature (e.g. `feat/dem-contour-overlay`) |
+   | `fix/` | Bug fix (e.g. `fix/kalman-covariance-reset`) |
+   | `docs/` | Documentation updates |
+   | `refactor/` | Internal cleanup without behavior change |
+   | `test/` | Test coverage additions |
+   | `chore/` | Tooling, CI, config, dependencies |
 
-2. **Make your change.** Keep it focused, one feature or fix per PR, following [`AGENTS.md`](AGENTS.md).
-3. **Check it locally** before pushing:
+2. **Follow repo conventions** in [`AGENTS.md`](AGENTS.md) — keep files under 300 lines, validate inputs at boundaries, avoid dead code, and include tests covering happy paths + edge cases.
+3. **Run all local checks** before pushing:
 
    ```bash
    pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run build && pnpm test && pnpm run test:e2e
    ```
 
-4. **Open a pull request** against `main`. Use a clean **past-tense** PR title (e.g. `Added CSV telemetry export`). The PR template will guide you.
+4. **Open a pull request** targeting `main`:
+   - Use a plain-English **past-tense** PR title (e.g. `Added OpenAPI documentation for alert endpoint` — no emojis or issue hashes in PR titles).
+   - Fill out the PR template explaining **what** changed, **why**, and **how** it was verified.
+   - Update docs, `.env.example`, or OpenAPI specs in the **same PR** when behavior changes.
 
 ---
 
-## Commit messages
+## Automated PR Gates
+
+Every pull request runs automated checks before it can be squash-merged into `main`:
+
+| Check | What it enforces |
+|---|---|
+| **CI** | Biome lint & format, TypeScript typecheck, Next.js production build, Vitest unit/API tests, and Playwright E2E + WCAG AA checks |
+| **CodeQL** | Static security analysis across application code |
+| **Secret Scan** | Gitleaks check blocking committed tokens or credentials |
+| **Dependency Review** | Blocks new high/critical CVEs and incompatible licenses |
+| **Automated Review** | CodeRabbit checks adherence to `AGENTS.md`, maintainability, and edge cases |
+
+> [!TIP]
+> Never bypass failing checks by deleting tests, skipping suites, or adding `@ts-ignore` / lint suppressions. If an unrelated test fails, call it out explicitly in the PR description.
+
+---
+
+## AI-Assisted Contributions
+
+Using AI coding assistants is fine, provided the contributor takes full ownership of the submission:
+
+- You must understand every line in the diff and run the full local verification suite yourself.
+- Submissions must follow [`AGENTS.md`](AGENTS.md) — no drive-by AI-generated bloat, hallucinated APIs, fake metrics, or unverified refactors.
+- Disclose significant AI assistance in the PR description if applicable.
+
+---
+
+## Commit Messages
 
 Commits follow an emoji-prefixed format:
 
-```
+```text
 <emoji> [#issue] [scope:] <message in present tense, lowercase>
 ```
 
@@ -68,34 +101,25 @@ Commits follow an emoji-prefixed format:
 | ♻️ | Refactor | `♻️ extract kinematic wave solver module` |
 | 📚 | Docs | `📚 add deploy guide` |
 | 🧪 | Tests | `🧪 cover submerged bridge edge pruning` |
-| 🔨 | Chore / config | `🔨 migrate package manager from npm to pnpm` |
-| 👆 | Dependency update | `👆 upgrade next to 16.4` |
-| 🔒 | Security | `🔒 add http security headers in vercel config` |
+| 🔨 | Chore / config | `🔨 update ci workflow config` |
+| 👆 | Dependency update | `👆 upgrade next dependency` |
+| 🔒 | Security | `🔒 validate telegram alert payload` |
 | 💀 | Code deletion | `💀 remove unused legacy route` |
 
-Breaking changes add a line `🚨 BREAKING CHANGE: <what breaks>` in the commit body.
+Breaking changes add `🚨 BREAKING CHANGE: <what breaks>` in the commit body.
 
 ---
 
-## Code style
-
-- Run `pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run build && pnpm test` before committing. CI runs the same checks plus Playwright E2E.
-- Follow the conventions in [`AGENTS.md`](AGENTS.md) and existing project patterns.
-- TypeScript: `kebab-case` file names (except App Router conventions), `camelCase` variables and functions, `PascalCase` components and interfaces.
-- No secrets in code. Use env vars and add new ones to `.env.example` with empty values.
-- Update docs when behaviour, setup or env vars change.
-
----
-
-## Pull request checklist
+## Pull Request Checklist
 
 - [ ] Branch is up to date with `main`
-- [ ] Typecheck, build, and any configured lint/test checks pass locally
-- [ ] Commits follow the format above and PR title is plain-English past tense
-- [ ] Docs / `.env.example` / `CHANGELOG.md` updated if needed
-- [ ] PR description explains **what** and **why**
+- [ ] Lint, format, typecheck, build, and tests pass locally
+- [ ] New logic/bugfixes include corresponding unit, integration, or regression tests
+- [ ] Changes follow [`AGENTS.md`](AGENTS.md) (file structure, security, and UI/a11y rules)
+- [ ] Docs, `.env.example`, OpenAPI spec, and `CHANGELOG.md` updated where relevant
+- [ ] PR title is plain-English past tense and description explains **what** and **why**
 
-PRs are reviewed as soon as possible. Feedback is about the code, never the person.
+PRs are reviewed promptly. Feedback is always about the code, never the person.
 
 ---
 
@@ -104,7 +128,7 @@ PRs are reviewed as soon as possible. Feedback is about the code, never the pers
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

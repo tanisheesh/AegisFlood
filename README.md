@@ -5,27 +5,30 @@
 <h1 align="center">AegisFlood</h1>
 
 <p align="center">
-  <strong>Interactive 5-Node River Basin Hydrological Digital Twin, In-Browser ESP32-S3 1D Kalman Filter Patcher, Saint-Venant Kinematic Wave Forecaster, and Dynamic Dijkstra Safe Evacuation Workbench (ESP32-S3 + 24 GHz Radar / JSN-SR04T + SX1276 865 MHz LoRaWAN Mesh).</strong>
+  <strong>Interactive 5-Node River Basin Hydrological Digital Twin, In-Browser ESP32-S3 1D Kalman Filter Patcher, Saint-Venant Kinematic Wave Forecaster, and Dynamic Dijkstra Safe Evacuation Workbench.</strong>
 </p>
 
 <p align="center">
-  <a href="https://aegisflood.tanisheesh.in">
-    <img src="https://img.shields.io/badge/live_demo-visit-FF4D00?style=flat-square" alt="Live Demo">
-  </a>
-  <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/ci.yml">
-    <img src="https://github.com/tanisheesh/AegisFlood/actions/workflows/ci.yml/badge.svg" alt="CI">
-  </a>
-  <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/codeql.yml">
-    <img src="https://github.com/tanisheesh/AegisFlood/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
-  </a>
-  <img src="https://img.shields.io/badge/Next.js-black?style=flat-square&logo=next.js" alt="Next.js">
+  <a href="https://aegisflood.tanisheesh.in"><strong>Live Demo</strong></a> ·
+  <a href="https://aegisflood.tanisheesh.in/api-docs">API Docs</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/SETUP.md">Setup</a> ·
+  <a href="docs/DECISIONS.md">Decisions</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/AegisFlood/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
+  <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/AegisFlood/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-FF4D00?style=flat-square" alt="License"></a>
+  <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+  <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Espressif-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3">
   <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-GPL--3.0-FF4D00?style=flat-square" alt="License">
-  </a>
 </p>
 
 ---
@@ -49,7 +52,7 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 - **5-Node River Basin Digital Twin & Kinematic Wave Stage** — interactive 58.0 km river cascade (`Devprayag` → `Tapovan` → `Rishikesh` → `Haridwar` → `Roorkee`) with real-time inundation hazard radii, soil-moisture runoff amplification ($C_r \in [1.0, 1.6]$), and `+15m` to `+120m` flood crest forecasting.
 - **In-Browser ESP32-S3 Kalman Firmware Patcher & Dual-Trace Oscilloscope** — live-tune `KALMAN_Q`, `KALMAN_R`, and `INNOVATION_GATE_M`, inject `+1.85 m to +2.30 m` floating-timber sonar spikes, and watch the dual-trace oscilloscope (`CH1: RAW_SONAR`, `CH2: KALMAN_TRUE`, `CH3: +60M_FORECAST`) reject hardware glitches with one-click `.CSV` / `.JSON` blackbox export.
 - **Dynamic Dijkstra Safe Evacuation Router on Graph $G(V, E)$** — continuously evaluates 17 community road segments across 13 waypoints against filtered river stages, applying a $3.2\times$ risk penalty near flooding, pruning submerged bridges ($w(e) = \infty$), and rerouting 4 floodplain zones (`V1–V4`) to high-ground NDRF shelters (`S1–S3`).
-- **Node Interconnect Schematic, Telecom Fault Injector & Hardened CAP/Telegram API** — inspect the ESP32-S3 + SX1276 865 MHz LoRa + MPPT LiFePO4 schematic, simulate 4G cellular blackouts with P2P LoRa mesh failover, download the `.ino` firmware, and dispatch Zod-validated, rate-limited ITU-T CAP v1.2 / Telegram Bot bulletins (`/api/telegram`).
+- **Node Interconnect Schematic, Telecom Fault Injector & Hardened CAP/Telegram API** — inspect the ESP32-S3 + SX1276 865 MHz LoRa + MPPT LiFePO4 schematic, simulate 4G cellular blackouts with P2P LoRa mesh failover, download the `.ino` firmware, explore interactive OpenAPI docs (`/api-docs`), and dispatch Zod-validated, rate-limited ITU-T CAP v1.2 / Telegram Bot bulletins (`/api/telegram`).
 
 ---
 
@@ -62,7 +65,7 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 | Evacuation graph $G(V, E)$ | `13` vertices (`4` zones, `6` junctions, `3` shelters) · `17` edges | [`src/lib/road-graph-config.ts`](src/lib/road-graph-config.ts) |
 | Edge submergence pruning | `3.2×` weight within `0.65 m` of flood · `w(e) = ∞` at submerge | [`src/lib/dijkstra-router.ts`](src/lib/dijkstra-router.ts) |
 | Alert API guardrails | Zod validation · `4,096`-char cap · `10 req/60s` IP limit · `10s` timeout | [`src/lib/telegram-schema.ts`](src/lib/telegram-schema.ts) |
-| Automated test suite | `25` Vitest unit/API tests + `12` Playwright E2E & WCAG AA checks | [`tests/`](tests/) |
+| Automated test suite | `29` Vitest unit/API tests + `18` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
 | Edge hardware radio & power | `865 MHz` LoRa (`168 dB`, `+20 dBm`, `< 200 ms` failover) · `14–18d` autonomy | [`src/lib/firmware-spec.ts`](src/lib/firmware-spec.ts) |
 
 ---
@@ -71,11 +74,11 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 
 | Layer | Tech |
 |---|---|
-| Frontend & Digital Twin | Next.js 16.4 (App Router) · React 19.3 · TypeScript 7 · Tailwind CSS 4 · `lucide-react` · SVG Canvas |
-| API & Validation | Next.js Route Handlers (`/api/telegram`, `/api/health`) · Zod 4 · Sliding-Window Rate Limiter |
-| Edge Node Firmware | C/C++ (`WiFi.h`, `PubSubClient.h`, `SPI.h`, `LoRa.h`) · ESP32-S3 (`240 MHz`) · 1D Kalman + Innovation Gate |
-| Quality & Testing | Biome 2 (`lint` & `format:check`) · Vitest 5 · Playwright + `@axe-core/playwright` (Desktop + Mobile WCAG AA) |
-| Infra & Security | Vercel (`aegisflood.tanisheesh.in`) · pnpm 10 · GitHub Actions CI · CodeQL · Gitleaks · Renovate |
+| Frontend & Digital Twin | Next.js · React · TypeScript · Tailwind CSS · `lucide-react` · SVG Canvas |
+| API & Contracts | Next.js Route Handlers (`/api/telegram`, `/api/health`, `/api/openapi.json`) · Scalar (`/api-docs`) · Zod |
+| Edge Node Firmware | C/C++ (`WiFi.h`, `PubSubClient.h`, `SPI.h`, `LoRa.h`) · ESP32-S3 · 1D Kalman + Innovation Gate |
+| Quality & Testing | Biome · Vitest · Playwright · `@axe-core/playwright` (Desktop + Mobile WCAG AA) |
+| Infra & Automation | Vercel · pnpm · GitHub Actions CI · CodeQL · Gitleaks · Renovate · IndexNow |
 
 ---
 
@@ -99,14 +102,15 @@ Upgrade the 1D cross-sectional Saint-Venant solver to a 2D shallow-water WebGPU 
 
 | Document | Description |
 |---|---|
-| [PRD](docs/PRD.md) | Product requirements — quantified impact, acceptance criteria, edge cases, quota math |
+| [PRD](docs/PRD.md) | Product requirements — quantified impact, acceptance criteria, edge cases, unit economics |
 | [Architecture](docs/ARCHITECTURE.md) | System topology (Mermaid), hydrological/Kalman/Dijkstra internals, API contracts, scale ceilings |
 | [Decisions](docs/DECISIONS.md) | Technical ADRs — comparison matrices, tradeoffs, and reversal triggers |
-| [Setup](docs/SETUP.md) | Local dev onboarding, env var matrix, ESP32-S3 flashing, verification & troubleshooting |
-| [Deploy](docs/DEPLOY.md) | Vercel topology, security headers, smoke verification, and incident runbooks |
-| [Contributing](CONTRIBUTING.md) | Branching, emoji commit style, and PR checklist |
+| [Setup](docs/SETUP.md) | Local dev onboarding, env var matrix, ESP32-S3 flashing, verification, and troubleshooting |
+| [Deploy](docs/DEPLOY.md) | Production topology, security headers, smoke checks, search indexing, and incident runbooks |
+| [Contributing](CONTRIBUTING.md) | Branching, PR gates, emoji commit style, and AI contribution rules |
 | [Changelog](CHANGELOG.md) | Release history mapped to commit history |
-| [Security](SECURITY.md) | Vulnerability reporting policy and security scope |
+| [Security](SECURITY.md) | Vulnerability reporting SLAs, automated controls, and Safe Harbor |
+| [Accessibility](ACCESSIBILITY.md) | WCAG AA commitment, testing coverage, and barrier reporting |
 
 ---
 

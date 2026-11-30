@@ -25,6 +25,7 @@ Configure optional secrets in the Vercel dashboard (encrypted at rest; never com
 |---|---|---|---|
 | `TELEGRAM_BOT_TOKEN` | ❌ | Vercel → Project → Settings → Environment Variables | High — server-only; omit on public demo if operators bring their own token in `/playground` |
 | `TELEGRAM_CHAT_ID` | ❌ | Vercel → Project → Settings → Environment Variables | Medium — server-only fallback chat ID |
+| `INDEXNOW_KEY` | ❌ | Vercel → Project → Settings → Environment Variables | Low — IndexNow verification key served at `/indexnow-key.txt` |
 | `NEXT_PUBLIC_SITE_URL` | ❌ | Vercel → Project → Settings → Environment Variables | Low — origin metadata (`src/lib/site-config.ts` defaults to `https://aegisflood.tanisheesh.in`) |
 
 > After editing any environment variable, **trigger a redeploy** — active deployments do not pick up updated env values automatically.
@@ -75,10 +76,14 @@ Run immediately after production deploys:
 # 1. Verify health endpoint returns 200
 curl -fsS https://aegisflood.tanisheesh.in/api/health
 
-# 2. Verify all 4 primary routes return 200
-for path in / /playground /network /how-it-works; do
+# 2. Verify all public routes return 200 and unknown paths return real 404
+for path in / /playground /network /how-it-works /api-docs /privacy /terms /llms.txt /robots.txt /sitemap.xml /api/openapi.json; do
   curl -fsS -o /dev/null -w "$path -> %{http_code}\n" "https://aegisflood.tanisheesh.in$path"
 done
+curl -s -o /dev/null -w "404 check -> %{http_code}\n" "https://aegisflood.tanisheesh.in/definitely-not-a-page-check"
+
+# 3. Submit sitemap & IndexNow ping after deploy
+..\setup-toolkit\scripts\setup-search-indexing.ps1 -SiteUrl "https://aegisflood.tanisheesh.in"
 
 # 3. Verify Vercel security headers are active
 curl -sI https://aegisflood.tanisheesh.in | grep -iE "x-frame-options|x-content-type-options|strict-transport-security|referrer-policy|permissions-policy"

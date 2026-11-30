@@ -36,6 +36,7 @@ cp .env.example .env.local
 |---|---|---|---|---|
 | `TELEGRAM_BOT_TOKEN` | BotFather token (`<id>:<token>`) | ❌ | Server-only | Unset (`SIMULATED_CAP_BROADCAST` mode) · `@BotFather` → `/newbot` (or enter transiently in `/playground`) |
 | `TELEGRAM_CHAT_ID` | Numeric ID or `@channel` | ❌ | Server-only | Unset · `@userinfobot` or channel numeric ID |
+| `INDEXNOW_KEY` | Hex/alphanumeric verification key | ❌ | Server-only | Unset (`404` on `/indexnow-key.txt`) · matches `setup-toolkit/.env` for Bing/ChatGPT IndexNow pings |
 | `NEXT_PUBLIC_SITE_URL` | Origin URL (`https://...`) | ❌ | Public | Defaults to `https://aegisflood.tanisheesh.in` via `src/lib/site-config.ts` |
 
 > Never commit `.env` or `.env.local`, and never expose server secrets (`TELEGRAM_BOT_TOKEN`) with `NEXT_PUBLIC_`.
@@ -65,7 +66,10 @@ App runs at `http://localhost:3000`:
 - `http://localhost:3000/playground` — Interactive 5-Node Basin Digital Twin, Kalman Patcher, Oscilloscope & Dijkstra Router
 - `http://localhost:3000/network` — ESP32-S3 Node Interconnect Schematic, Fault Simulator & `.INO` Firmware
 - `http://localhost:3000/how-it-works` — Governing Hydrological, Kalman & Dijkstra Mathematical Laws
-- `GET http://localhost:3000/api/health` — Stateless Liveness Health Check (`200 { ok: true }`)
+- `http://localhost:3000/api-docs` — Interactive Scalar OpenAPI 3.1 API Reference (`/api/openapi.json`)
+- `http://localhost:3000/privacy` & `/terms` — Grounded Privacy Policy & Terms of Use
+- `GET http://localhost:3000/api/health` — Stateless Liveness Health Check (`200 { status: "ok", ... }`)
+- `GET http://localhost:3000/llms.txt` — AI Search Markdown Index
 - `POST http://localhost:3000/api/telegram` — Hardened CAP v1.2 & Telegram Bot Alert Endpoint
 
 ---
@@ -79,8 +83,8 @@ pnpm run lint          # biome lint
 pnpm run format:check  # biome format
 pnpm run typecheck     # tsc --noEmit
 pnpm run build         # next build (Turbopack)
-pnpm test              # vitest run (25 unit + API integration tests)
-pnpm run test:e2e      # playwright test (12 desktop/mobile smoke + WCAG AA a11y checks)
+pnpm test              # vitest run (29 unit + API integration tests)
+pnpm run test:e2e      # playwright test (18 desktop/mobile smoke + SEO/footer + WCAG AA a11y checks)
 ```
 
 *(First-time E2E browser install: `npx playwright install --with-deps`. If `coderabbit` CLI is installed: `coderabbit review --agent --uncommitted`.)*

@@ -1,62 +1,82 @@
 # Security Policy
 
-## Supported versions
-
-Only the latest version on `main` (and the live deployment at [https://aegisflood.tanisheesh.in](https://aegisflood.tanisheesh.in)) receives security fixes.
-
-| Version | Supported |
-|---|---|
-| Latest (`main`) | ✅ |
-| Older releases | ❌ |
+> [!IMPORTANT]
+> **Never open a public GitHub issue, discussion, or pull request for a suspected security vulnerability.** Always report vulnerabilities privately through GitHub Security Advisories or email below.
 
 ---
 
-## Reporting a vulnerability
+## Supported Versions
 
-**Please don't open a public issue for security problems.**
+Only the latest code on `main` (and the active deployment at [https://aegisflood.tanisheesh.in](https://aegisflood.tanisheesh.in)) receives security updates.
 
-Report privately through either channel:
-
-1. **GitHub:** go to the [Security tab → Report a vulnerability](../../security/advisories/new) (preferred)
-2. **Email:** [hi@tanisheesh.in](mailto:hi@tanisheesh.in) with the subject `Security: AegisFlood`
-
-Please include:
-
-- What the issue is and where it lives (URL, endpoint, file)
-- Steps to reproduce, or a minimal proof of concept
-- The impact you think it has
-- Any suggested fix (optional)
+| Branch / Release | Security Updates |
+|---|---|
+| Latest (`main`) | ✅ Supported |
+| Older commits / tags | ❌ Not supported — upgrade to latest |
 
 ---
 
-## What to expect
+## Reporting a Vulnerability
 
-| Step | Timeline |
+Report suspected vulnerabilities through either private channel:
+
+1. **GitHub Security Advisories (preferred):** [Security → Report a vulnerability](../../security/advisories/new)
+2. **Email:** [hi@tanisheesh.in](mailto:hi@tanisheesh.in) with subject `Security: AegisFlood`
+
+Include enough detail to reproduce and verify the issue quickly:
+
+- Affected endpoint, file path, or live URL
+- Clear step-by-step reproduction instructions or minimal proof of concept
+- Assessed impact (data exposed, auth bypassed, privilege escalated, or execution achieved)
+- Suggested remediation or patch, if you have one (optional)
+
+---
+
+## Response SLAs by Severity
+
+| Severity | Examples | Initial Acknowledgement | Triage & Severity Confirmation | Target Remediation |
+|---|---|---|---|---|
+| **Critical** | RCE, auth bypass, secret exposure, cross-tenant data access | Within **24 hours** | Within **48 hours** | Expedited patch & redeploy |
+| **High** | Stored XSS, SSRF, IDOR, broken validation on alert API | Within **72 hours** | Within **5 days** | Priority patch release |
+| **Medium** | Rate-limit bypass, non-critical info leak, header misconfiguration | Within **72 hours** | Within **7 days** | Scheduled fix release |
+| **Low** | Hardening improvements, minor header/config gaps | Within **7 days** | Within **14 days** | Included in next routine update |
+
+---
+
+## Automated Security Controls
+
+This repository runs continuous automated checks to reduce attack surface before code ships:
+
+| Layer | Control |
 |---|---|
-| Acknowledgement of your report | within **72 hours** |
-| Initial assessment and severity | within **7 days** |
-| Fix released for confirmed issues | as soon as possible, based on severity |
-
-You'll be kept updated throughout, and credited in the release notes once it's fixed (unless you'd rather stay anonymous).
+| **Static Analysis (SAST)** | GitHub CodeQL scans on pull requests, pushes to `main`, and weekly schedule |
+| **Secret Prevention** | Gitleaks workflow + GitHub Secret Scanning, Push Protection, non-provider patterns & validity checks |
+| **Supply Chain** | Dependency Review PR gate (blocking high/critical CVEs & incompatible licenses) + automated Renovate security updates |
+| **Runtime Hardening** | Zod boundary validation & `10 req/60s` sliding-window IP rate limit on `/api/telegram`, SSRF-pinned `api.telegram.org` host with `10s` timeout, server-only secrets, and HTTP security headers (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) |
 
 ---
 
 ## Scope
 
-**In scope**
+### In Scope
 
-- This repository's source code
+- Source code and build/workflow configuration in this repository
 - The live deployment at [https://aegisflood.tanisheesh.in](https://aegisflood.tanisheesh.in)
-- Server API route handling (`/api/telegram`), credential isolation, and HTTP security header configuration
+- Server API routes (`/api/telegram`, `/api/health`, `/api/openapi.json`, `/indexnow-key.txt`), credential isolation, input validation, and HTTP security header configuration
 
-**Out of scope**
+### Out of Scope
 
-- Vulnerabilities in third-party services (Vercel, Telegram Bot API, GitHub). Report those to the vendor.
-- Denial-of-service, spam or volumetric attacks
-- Social engineering
-- Findings from automated scanners with no demonstrated impact
+- Vulnerabilities solely in upstream third-party infrastructure (Vercel, Telegram Bot API, GitHub) — report those directly to the vendor
+- Denial-of-service, volumetric load testing, or resource exhaustion against free-tier deployments
+- Social engineering, phishing, or physical attacks
+- Unverified scanner output without a concrete, demonstrated exploit or impact
 
-Please act in good faith: don't access or modify other users' data, and don't degrade the service while testing.
+---
+
+## Coordinated Disclosure & Safe Harbor
+
+- **Coordinated Disclosure:** Once a report is confirmed, we coordinate a fix in a private GitHub Security Advisory branch before public disclosure (targeting disclosure within **90 days** or upon patch release, whichever comes first). Reporters are credited in the advisory and release notes unless they prefer anonymity.
+- **Safe Harbor:** Security research conducted in good faith under this policy — avoiding access to, modification of, or destruction of other users' data and avoiding service degradation — is considered authorized. We will not pursue legal action against researchers who follow these guidelines.
 
 ---
 
@@ -65,7 +85,7 @@ Please act in good faith: don't access or modify other users' data, and don't de
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

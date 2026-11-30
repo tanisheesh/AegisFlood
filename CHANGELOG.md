@@ -7,9 +7,13 @@ All notable changes to **AegisFlood** are documented here.
 ## [Unreleased]
 
 ### ✨ Added
-- Added stateless health probe endpoint `GET /api/health`
-- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `25` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `12` Playwright E2E + `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
-- Added `NEXT_PUBLIC_SITE_URL` origin resolution (`src/lib/site-config.ts`) across metadata, `robots.ts`, and `sitemap.ts`
+- Added interactive OpenAPI 3.1 API documentation (`GET /api/openapi.json` + Scalar UI at `/api-docs`)
+- Added SEO & AI search baseline: `/llms.txt`, `/indexnow-key.txt`, AI-crawler-friendly `robots.txt`, static-dated `sitemap.xml`, per-page self-referencing canonicals, and automated `seo-ping.yml` indexing workflow
+- Added hosted portfolio site shell: dynamic `SiteFooter` (`src/components/ui/site-footer.tsx`) with live `/api/health` status check, Sponsor & Buy Me a Coffee links, grounded `/privacy` and `/terms` pages, real HTTP `404` (`not-found.tsx`), error boundary (`error.tsx`), `ACCESSIBILITY.md`, and `.github/FUNDING.yml`
+- Embedded `AegisFlood-Demo.mp4` launch demo video in `README.md`
+- Upgraded `GET /api/health` to standard `{ status: "ok", ok: true, service, version, uptimeSeconds, timestamp, checks }` contract with `Cache-Control: no-store, max-age=0`
+- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `29` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `18` Playwright E2E, SEO, footer & `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
+- Added `NEXT_PUBLIC_SITE_URL` origin resolution (`src/lib/site-config.ts`) across metadata, `robots.ts`, `sitemap.ts`, and `llms.txt`
 
 ### 🔒 Security
 - Hardened `POST /api/telegram` with Zod boundary validation (`src/lib/telegram-schema.ts`), `4,096`-char message cap, sliding-window IP rate limiting (`10 req/60s` → `429`), `10s` `AbortSignal.timeout` (`504`), and sanitized upstream error mapping (`502`)
