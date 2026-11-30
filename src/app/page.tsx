@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { QuickstartPanel } from "@/components/features/quickstart-panel";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import { EWS_STAGES, HARDWARE_MODULES, TWELVE_STEPS } from "@/lib/aegisflood-data";
 import { BENCHMARK_ROWS, HERO_STATION_SNAPSHOT, LANDING_KPIS } from "@/lib/landing-spec";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function LandingPage() {
   return (
