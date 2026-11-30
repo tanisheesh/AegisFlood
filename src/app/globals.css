@@ -97,6 +97,11 @@ body {
   }
 }
 
+.brutal-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .brutal-btn:hover:not(:disabled) {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0px var(--signal);
@@ -106,11 +111,6 @@ body {
 .brutal-btn:active:not(:disabled) {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0px var(--signal);
-}
-
-.brutal-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
 }
 
 .brutal-btn-primary {
