@@ -19,6 +19,10 @@ on:
     workflows: ["CI"]
     types: [completed]
 
+concurrency:
+  group: dependency-auto-merge
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -82,7 +86,19 @@ jobs:
             exit 0
           fi
 
-          gh pr merge "$pr" -R "$REPO" --squash --delete-branch
+          merged=false
+          for attempt in 1 2 3; do
+            if gh pr merge "$pr" -R "$REPO" --squash --delete-branch; then
+              merged=true
+              break
+            fi
+            echo "Merge attempt $attempt failed (base branch may have just updated); retrying in 5s..."
+            sleep 5
+          done
+          if [ "$merged" != true ]; then
+            echo "❌ Failed to merge #$pr after 3 attempts."
+            exit 1
+          fi
           echo "✅ Merged #$pr"
 
 # ──────────────────────────────────────────────────────────────────────────
