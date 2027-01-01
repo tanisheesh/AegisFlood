@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { FONT_VARIABLES } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -98,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={FONT_VARIABLES}>
       <head>
         <script
           type="application/ld+json"
