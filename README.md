@@ -25,6 +25,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Espressif-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3">
   <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
+  <a href="https://doi.org/10.5281/zenodo.25882050"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25882050-007EC6?style=flat-square" alt="DOI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-FF4D00?style=flat-square" alt="License"></a>
   <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
   <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
@@ -97,6 +98,22 @@ Shortest paths from riverside settlements typically cross low-elevation suspensi
 
 **What would you improve next?**
 Upgrade the 1D cross-sectional Saint-Venant solver to a 2D shallow-water WebGPU solver over 1-meter LiDAR Digital Elevation Models (DEM), fuse 77 GHz radar with vented piezometers against rapid foam scattering, and add direct-to-satellite LoRa-FHSS fallback on headwater nodes.
+
+---
+
+## Citation
+
+```bibtex
+@software{tanisheesh_AegisFlood,
+  author    = "Poddar, Tanish",
+  title     = "AegisFlood: a browser-based digital twin for river flood early warning",
+  year      = "2027",
+  version   = "1.0",
+  publisher = "Zenodo",
+  doi       = "10.5281/zenodo.25882050",
+  url       = "https://doi.org/10.5281/zenodo.25882050"
+}
+```
 
 ---
 

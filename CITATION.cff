@@ -19,5 +19,6 @@ keywords:
   - "ESP32"
   - "LoRa"
 license: GPL-3.0-or-later
+doi: "10.5281/zenodo.25882050"
 version: "1.0"
 date-released: "2027-01-02"

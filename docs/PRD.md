@@ -16,7 +16,7 @@ Single-point water-level float switches and raw ultrasonic flood alarms fail in 
 | Dimension | Before (Reactive Gauge / Baseline) | After (AegisFlood v1) |
 |---|---|---|
 | Flood warning lead time | `0 min` (local float/threshold trip after breach) or `10–15 min` polling lag | `+15m` to `+120m` downstream crest forecasts via 1D kinematic wave lag |
-| Floating debris false alarms | Immediate siren on raw ultrasonic spike (`+1.85 m to +2.30 m`) | `100%` single-tick spike attenuation via $3.8\sigma$ Kalman gate (`\|r_k\| > 0.45 m` → `R×65`) |
+| Floating debris false alarms | Immediate siren on raw ultrasonic spike (`+1.85 m to +2.30 m`) | A single `+2 m` spike moves the estimate by about `1 cm` (`54 cm` without the gate; `\|r_k\| > 0.45 m` → `R×65`) |
 | Evacuation routing safety | Static PDF / text bulletins cross submerged low-lying bridges | `< 2 ms` dynamic Dijkstra rerouting across `17` edges (`w(e) = ∞` when submerged) |
 | Telecom storm resilience | `4G-only` or local Wi-Fi blinds monitoring on tower power loss | Dual-mode `4G-LTE MQTT` with `< 200 ms` failover to `865 MHz` SX1276 LoRa mesh |
 | Cloud operating cost | Dedicated VM + WebSocket backend (`30–50s` cold starts) | `$0/mo` client-side deterministic twin + Vercel serverless `/api/telegram` |
