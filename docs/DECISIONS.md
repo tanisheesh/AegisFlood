@@ -2,7 +2,7 @@
 
 ---
 
-## ADR-01 — 1D Kalman Filter with $3.8\sigma$ Innovation Gate over Moving Average
+## ADR-01 — 1D Kalman Filter with a `0.45 m` Innovation Gate over Moving Average
 
 **Context:** Bridge-mounted ultrasonic (`40 kHz` JSN-SR04T) and radar water-stage transducers suffer from sudden `+1.5 m` to `+2.5 m` time-of-flight spikes when floating logs, tree branches, or monsoon storm foam pass through the beam cone.
 
@@ -10,12 +10,12 @@
 
 | Option | Tracking Lag | Debris Spike Rejection | MCU Cost (ESP32-S3) | Verdict |
 |---|---|---|---|---|
-| **1D Kalman + $3.8\sigma$ Innovation Gate (`R×65`)** | Zero phase lag on genuine surges | `100%` single-tick spike attenuation (`\|r_k\| > 0.45 m`) | `< 45 µs` / sample (32-bit FPU) | ✅ **Chosen** |
+| **1D Kalman + `0.45 m` Innovation Gate (`R×65`)** | Slow on a sudden real jump: `54` samples to follow 90% of a `2 m` step (`8` without the gate) | A single `+2 m` spike moves the estimate by about `1 cm` (`54 cm` without the gate) | `< 45 µs` / sample (design target, not measured) | ✅ **Chosen** |
 | Simple $N$-Sample Moving Average | `N/2` sample delay during flash surges | Pulled upward (`+2.0 m / N`) by spikes | `< 5 µs` / sample | ❌ Rejected |
 | Median-of-5 Filter | `2`-sample lag + staircase quantization | Rejects 1–2 ticks; vulnerable to consecutive log jams | `< 15 µs` / sample | ❌ Rejected |
 | Raw Transducer + Debounced Timer | `3–10 s` forced siren delay | Delayed false alarm if log lingers | Negligible | ❌ Rejected |
 
-**Decision & Reason:** Implement a continuous 1D Kalman state estimator (`Q = 0.008 m²`, `R = 0.080 m²`) with an innovation gate (`|z_k - x̂_k⁻| > 0.45 m`) that scales measurement covariance `R_eff = 65.0 * R` during physically impossible 1-second jumps. Kalman gain $K_k$ collapses near zero only on anomalous ticks while tracking true flood crests without moving-average delay.
+**Decision & Reason:** Implement a continuous 1D Kalman state estimator (`Q = 0.008 m²`, `R = 0.080 m²`) with an innovation gate (`|z_k - x̂_k⁻| > 0.45 m`) that scales measurement covariance `R_eff = 65.0 * R` during physically impossible 1-second jumps. Kalman gain $K_k$ collapses near zero only on anomalous ticks while steady rises stay below the gate and are followed normally.
 
 **Tradeoff Accepted:** Requires calibrating process variance $Q$ and `INNOVATION_GATE_M` to channel hydraulics; mitigated by exposing live OTA constant tuning in the `/playground` Firmware Patcher.
 
@@ -71,11 +71,11 @@
 
 | Option | Storm Backhaul Survival | Max Hop Range | Payload Budget | Verdict |
 |---|---|---|---|---|
-| **4G-LTE MQTT TLS + 865 MHz SX1276 LoRa Mesh** | Survives cellular tower blackouts (`< 200 ms` failover) | `12–15 km` LoS (`168 dB` budget) | Compact `32–256 B` frames (`SF9`) | ✅ **Chosen** |
+| **4G-LTE MQTT TLS + 865 MHz SX1276 LoRa Mesh** | Survives cellular tower blackouts (`< 200 ms` failover target) | `12–15 km` LoS (`168 dB` budget) | Compact `32–256 B` frames (`SF9`) | ✅ **Chosen** |
 | 4G-LTE Cellular Only | Total telemetry blackout on tower loss | Carrier dependent | Unlimited JSON | ❌ Rejected |
 | 2.4 GHz Wi-Fi / ESP-NOW | Fails in heavy rain & limited to `< 300 m` | `< 300 m` | High | ❌ Rejected |
 
-**Decision & Reason:** Pair primary 4G-LTE MQTT transport with automatic failover (`< 200 ms`) to an `865 MHz` Semtech SX1276 P2P LoRa mesh (`SF9`, `+20 dBm`, TDMA slotted ADR) so upstream gorge nodes hop packets down the valley to functioning gateway nodes (`NODE-05`) without telecom infrastructure.
+**Decision & Reason:** Pair primary 4G-LTE MQTT transport with automatic failover (`< 200 ms` design target) to an `865 MHz` Semtech SX1276 P2P LoRa mesh (`SF9`, `+20 dBm`, TDMA slotted ADR) so upstream gorge nodes hop packets down the valley to functioning gateway nodes (`NODE-05`) without telecom infrastructure.
 
 **Tradeoff Accepted:** LoRa duty-cycle and airtime constraints (`~185 ms` at `SF9`) restrict payload size (`< 64` bytes binary / compact JSON) during failover bursts.
 

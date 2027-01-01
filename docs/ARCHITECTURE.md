@@ -23,7 +23,7 @@ flowchart LR
   subgraph Client["Browser Digital Twin (Next.js 16 App Router)"]
     UI["Feature Panels & UI Primitives<br/>(/, /playground, /network, /how-it-works)"]
     Wave["1D Saint-Venant Kinematic Wave<br/>+ Manning Solver (src/lib/hydrology-*)"]
-    KF["1D Kalman Filter + 3.8σ Gate<br/>(Live OTA Patchable Q, R, Gate)"]
+    KF["1D Kalman Filter + 0.45 m Gate<br/>(Live OTA Patchable Q, R, Gate)"]
     Graph["Dynamic Dijkstra Router<br/>G(V, E): 13 Nodes, 17 Edges"]
     Audio["Web Audio Synth Hook<br/>+ CSV / JSON / .INO Export"]
   end
@@ -39,7 +39,7 @@ flowchart LR
 
   subgraph Field["Reference Edge Hardware Topology (/network)"]
     MCU["ESP32-S3 @ 240MHz<br/>JSN-SR04T / 24GHz Radar + Rain/Soil"]
-    Mesh["4G-LTE MQTT TLS<br/>< 200ms Failover -> 865MHz SX1276 LoRa"]
+    Mesh["4G-LTE MQTT TLS<br/>Failover -> 865MHz SX1276 LoRa"]
   end
 
   Wave --> KF
@@ -84,6 +84,7 @@ src/
       evacuation-panel.tsx   Dynamic Dijkstra routing table & rolling CAP v1.2 event log
       node-schematic.tsx     Interactive ESP32-S3 + LoRa + MPPT hardware schematic
       project-video.tsx      Demo video with captions and VideoObject JSON-LD
+      project-posts.tsx      Links to the posts about the project
       benchmark-table.tsx    Gauge architecture comparison table
       quickstart-panel.tsx   Interactive firmware / pinout / pnpm CLI quickstart tabs
   hooks/
@@ -245,19 +246,21 @@ erDiagram
 ## 6b. Hydrological, Edge-AI & Hardware Pipeline
 
 - **Models & Equations (Pure Deterministic TypeScript + C++):**
-  - **1D Edge Kalman Filter:** Defaults `KALMAN_Q = 0.008 m²`, `KALMAN_R = 0.080 m²`, `INNOVATION_GATE_M = 0.450 m` ($3.8\sigma$ threshold). Prior variance $P_k^- = P_{k-1} + Q$; residual $r_k = |z_k - \hat{x}_k^-|$; anomaly scaling $R_{\text{eff}} = 65 \cdot R$ when $r_k > \text{gate}$; posterior $\hat{x}_k = \hat{x}_k^- + K_k(z_k - \hat{x}_k^-)$.
+  - **1D Edge Kalman Filter:** Defaults `KALMAN_Q = 0.008 m²`, `KALMAN_R = 0.080 m²`, `INNOVATION_GATE_M = 0.450 m`. Prior variance $P_k^- = P_{k-1} + Q$; residual $r_k = |z_k - \hat{x}_k^-|$; anomaly scaling $R_{\text{eff}} = 65 \cdot R$ when $r_k > \text{gate}$; posterior $\hat{x}_k = \hat{x}_k^- + K_k(z_k - \hat{x}_k^-)$.
   - **Manning Discharge & Runoff:** $C_r(\theta_v) = 1.0 + 0.6 \cdot \max(0, (\theta_v - 50)/50) \in [1.0, 1.6]$; $v = n^{-1} R_h^{2/3} S_0^{1/2} \cdot 0.38 + Q_{\text{dam}}/1900$; $Q = A(h) \cdot v$.
   - **Dynamic Dijkstra:** $O(|V|^2)$ min-selection across `13` vertices (`169` vertex scans per call), `3.2×` proximity multiplier at `h >= submergeLevelM - 0.65`, `Infinity` weight when `h >= submergeLevelM`.
 - **Datasets & Provenance:** Synthesized Himalayan-foothill river cascade geometry (`Devprayag` → `Roorkee`, `58.0 km`) and illustrative road graph `E01–E17` defined directly in `src/lib/` (no external dataset fetches).
 - **Hardware & Telemetry Spec (`HARDWARE_MODULES` & `FULL_ESP32_SKETCH`):**
 
+The Kalman cycle time, failover time and battery autonomy are design targets. Nothing in this table has been measured on hardware.
+
 | Module | Component | Pinout / Bus | Key Operating Parameters |
 |---|---|---|---|
-| `MOD_01` | ESP32-S3 Dual-Core MCU | `GPIO4/5/10/14/2/19/21/34` | Xtensa LX7 @ `240 MHz`, `512 KB` SRAM, `< 45 µs` Kalman cycle, `14 µA` deep sleep |
+| `MOD_01` | ESP32-S3 Dual-Core MCU | `GPIO4/5/10/14/2/19/21/34` | Xtensa LX7 @ `240 MHz`, `512 KB` SRAM, `< 45 µs` Kalman cycle (target), `14 µA` deep sleep |
 | `MOD_02` | JSN-SR04T / 24 GHz Radar | `5V`, `TRIG: GPIO4`, `ECHO: GPIO5` | `0.20–8.00 m` range, `±3 mm` resolution, `pulseIn` `45,000 µs` timeout |
-| `MOD_03` | Semtech SX1276 LoRa | `SPI`, `NSS:10`, `RST:14`, `DIO0:2` | `865–867 MHz`, `168 dB` link budget, `+20 dBm`, `SF9` (`~185 ms` airtime), `< 200 ms` failover |
+| `MOD_03` | Semtech SX1276 LoRa | `SPI`, `NSS:10`, `RST:14`, `DIO0:2` | `865–867 MHz`, `168 dB` link budget, `+20 dBm`, `SF9` (`~185 ms` airtime), `< 200 ms` failover (target) |
 | `MOD_04` | Rain ISR + Capacitive Soil | `GPIO19` (pull-up), `GPIO34` (`ADC1_CH6`) | `0.2 mm/tip` reed switch, `12-bit` SAR ADC soil dielectric probe |
-| `MOD_05` | Solar MPPT + LiFePO4 | `18V 20W` panel → `6.4V 6000mAh` | `INA219` I2C bus monitor, TVS lightning surge protection, `14–18 day` autonomy |
+| `MOD_05` | Solar MPPT + LiFePO4 | `18V 20W` panel → `6.4V 6000mAh` | `INA219` I2C bus monitor, TVS lightning surge protection, `14–18 day` autonomy (target) |
 | `MOD_06` | Siren Relay & CAP Gateway | `GPIO21` opto-relay, 4G MQTT/HTTPS | `115 dB` weatherproof horn relay, ITU-T CAP v1.2 + Telegram Bot API |
 
 ---

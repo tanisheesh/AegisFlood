@@ -18,7 +18,7 @@ Single-point water-level float switches and raw ultrasonic flood alarms fail in 
 | Flood warning lead time | `0 min` (local float/threshold trip after breach) or `10–15 min` polling lag | `+15m` to `+120m` downstream crest forecasts via 1D kinematic wave lag |
 | Floating debris false alarms | Immediate siren on raw ultrasonic spike (`+1.85 m to +2.30 m`) | A single `+2 m` spike moves the estimate by about `1 cm` (`54 cm` without the gate; `\|r_k\| > 0.45 m` → `R×65`) |
 | Evacuation routing safety | Static PDF / text bulletins cross submerged low-lying bridges | `< 2 ms` dynamic Dijkstra rerouting across `17` edges (`w(e) = ∞` when submerged) |
-| Telecom storm resilience | `4G-only` or local Wi-Fi blinds monitoring on tower power loss | Dual-mode `4G-LTE MQTT` with `< 200 ms` failover to `865 MHz` SX1276 LoRa mesh |
+| Telecom storm resilience | `4G-only` or local Wi-Fi blinds monitoring on tower power loss | Dual-mode `4G-LTE MQTT` with a `< 200 ms` failover target to `865 MHz` SX1276 LoRa mesh |
 | Cloud operating cost | Dedicated VM + WebSocket backend (`30–50s` cold starts) | `$0/mo` client-side deterministic twin + Vercel serverless `/api/telegram` |
 
 ---
@@ -26,7 +26,7 @@ Single-point water-level float switches and raw ultrasonic flood alarms fail in 
 ## 2. Goals (v1 / MVP)
 
 1. Simulate a `58.0 km`, `5`-node river cascade (`NODE-01 Devprayag` at `830 m` ASL to `NODE-05 Roorkee` at `268 m` ASL) governed by 1D Saint-Venant kinematic wave propagation and Manning open-channel discharge ($Q = A \cdot n^{-1} R_h^{2/3} S_0^{1/2}$).
-2. Implement an edge **1D Kalman Filter with a $3.8\sigma$ Innovation Gate** (`|r_k| > 0.45 m` default) that rejects instantaneous floating-debris sonar spikes while tracking real flood surges without moving-average phase lag.
+2. Implement an edge **1D Kalman Filter with an Innovation Gate** (`|r_k| > 0.45 m` default) that rejects instantaneous floating-debris sonar spikes, at the cost of following a sudden real jump more slowly.
 3. Provide multi-horizon water stage forecasts (`+15m`, `+30m`, `+60m`, `+120m` and `ETA-to-Danger`) and dynamic **Dijkstra shortest-safe-path evacuation routing** across `4` settlements (`18,850` total residents) to `3` elevated NDRF shelters (`32,000` combined capacity).
 4. Ship an interactive browser workbench (`/playground` and `/network`) with live C++ firmware constant patching, a pre-warmed dual-trace oscilloscope (`30` pre-warmed samples, `50`-sample rolling buffer), `.CSV`/`.JSON` blackbox export, `865 MHz` LoRaWAN failover simulation, downloadable `.ino` sketch, and Zod-validated ITU-T CAP v1.2 / Telegram Bot dispatch (`/api/telegram`), verified by automated Vitest + Playwright/`@axe-core/playwright` suites.
 
@@ -66,7 +66,7 @@ Single-point water-level float switches and raw ultrasonic flood alarms fail in 
 - **Given** every outbound road from a village is submerged, **When** `computeDijkstraEvacuation` executes, **Then** the route reports `reachable: false` and status `ISOLATED // AIRLIFT REQUIRED`.
 
 ### Story 4 — Live Firmware Constant Patching & `.INO` Export
-*As an embedded developer, I want to tune `KALMAN_Q`, `KALMAN_R`, and `INNOVATION_GATE_M` and download the production `.ino` sketch so that I can validate filter behavior before flashing an ESP32-S3.*
+*As an embedded developer, I want to tune `KALMAN_Q`, `KALMAN_R`, and `INNOVATION_GATE_M` and download the reference `.ino` sketch so that I can validate filter behavior before flashing an ESP32-S3.*
 - **Given** `/playground` Tab `02 // C++ PATCHER`, **When** I adjust `KALMAN_Q`, `KALMAN_R`, `INNOVATION_GATE`, or `DANGER_OFFSET` and click `FLASH OTA FIRMWARE TO 5 NODES`, **Then** all 5 simulated nodes adopt the patched constants immediately and display confirmation banner `FLASHED ESP32-S3 OTA`.
 - **Given** `/` or `/network`, **When** I click `DOWNLOAD .INO SKETCH`, **Then** the browser downloads `AegisFlood_ESP32S3_Edge_Kalman_Node.ino` containing the complete C++ sketch (`FULL_ESP32_SKETCH`).
 
@@ -95,7 +95,7 @@ Single-point water-level float switches and raw ultrasonic flood alarms fail in 
 - Recompute shortest safe paths via `computeDijkstraEvacuation(nodeLevels)`, assigning $w(e) = \infty$ when `level >= submergeLevelM` and $w(e) = 3.2 \cdot d(e)$ when `level >= submergeLevelM - 0.65`.
 
 ### 6.4 Hardware, Telemetry & Alert Specification
-- **Edge MCU & Sensors (`/network`):** `ESP32-S3 @ 240 MHz` (`< 45 µs` Kalman cycle), `JSN-SR04T / 24 GHz Radar` (`0.20–8.00 m`, `±3 mm`, `GPIO4/5`), `0.2 mm/tip` reed hyetograph (`GPIO19`), capacitive soil moisture probe (`GPIO34 / ADC1_CH6`), `Semtech SX1276 865–867 MHz LoRa` (`168 dB` link budget, `+20 dBm`, `SF9` ~185 ms ToA, `< 200 ms` failover), `20W Solar + MPPT + 6.4V 6000mAh LiFePO4 + INA219` (`14–18 day` autonomy), and opto-isolated `115 dB` siren relay (`GPIO21`).
+- **Edge MCU & Sensors (`/network`):** `ESP32-S3 @ 240 MHz` (`< 45 µs` Kalman cycle target), `JSN-SR04T / 24 GHz Radar` (`0.20–8.00 m`, `±3 mm`, `GPIO4/5`), `0.2 mm/tip` reed hyetograph (`GPIO19`), capacitive soil moisture probe (`GPIO34 / ADC1_CH6`), `Semtech SX1276 865–867 MHz LoRa` (`168 dB` link budget, `+20 dBm`, `SF9` ~185 ms ToA, `< 200 ms` failover target), `20W Solar + MPPT + 6.4V 6000mAh LiFePO4 + INA219` (`14–18 day` autonomy target), and opto-isolated `115 dB` siren relay (`GPIO21`).
 - **Oscilloscope & Alerts (`/playground`):** Pre-warmed `30`-sample trace expanded up to `50` samples (`CH1`, `CH2`, `CH3`, `DANGER DATUM`), bounded `25`-item rolling CAP v1.2 alert log, optional Web Audio sawtooth tactical beep, `GET /api/health`, and hardened `POST /api/telegram`.
 
 ---

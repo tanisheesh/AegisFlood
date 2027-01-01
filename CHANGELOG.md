@@ -8,6 +8,14 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 
 ## [Unreleased]
 
+### ✨ Added
+- Added links to the posts about the project to the homepage and `README.md`, and the Zenodo DOI and citation to `README.md`
+- Added the social preview image to `/api-docs`
+
+### 🐛 Fixed
+- Replaced the unsupported "3.8σ" label of the Kalman gate with its real threshold of `0.45 m`
+- Marked the firmware as a reference that has not been tested on hardware, and its cycle time, failover time and battery autonomy as design targets
+
 ---
 
 ## [1.0] — 2027-01-02

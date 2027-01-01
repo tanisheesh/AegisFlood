@@ -36,7 +36,7 @@
 
 ## What is AegisFlood?
 
-Single-point water-level float switches and raw ultrasonic gauges trigger only after downstream embankments have already breached, while floating timber and monsoon surface debris cause rampant false sirens. **AegisFlood** is a real-time **5-Node River Basin Hydrological Digital Twin, In-Browser C++ Kalman Firmware Patcher, and Community Early Warning Workbench** paired with production **ESP32-S3 + SX1276 LoRaWAN** edge node firmware. It simulates a 58 km Himalayan-foothill river cascade (`NODE-01 Devprayag` → `NODE-05 Roorkee`) with **1D Edge Kalman filtering + $3.8\sigma$ innovation gating** (`|r_k| > 0.45 m` debris rejection), **1D Saint-Venant kinematic wave propagation** and Manning open-channel discharge ($Q = A \cdot n^{-1} R_h^{2/3} S_0^{1/2}$), **dynamic Dijkstra shortest-safe-path evacuation routing** on road graph $G(V, E)$, and automatic **865 MHz LoRa P2P mesh failover**.
+Single-point water-level float switches and raw ultrasonic gauges trigger only after downstream embankments have already breached, while floating timber and monsoon surface debris cause rampant false sirens. **AegisFlood** is a real-time **5-Node River Basin Hydrological Digital Twin, In-Browser C++ Kalman Firmware Patcher, and Community Early Warning Workbench** paired with reference **ESP32-S3 + SX1276 LoRaWAN** edge node firmware that has not been tested on hardware. It simulates a 58 km Himalayan-foothill river cascade (`NODE-01 Devprayag` → `NODE-05 Roorkee`) with **1D Edge Kalman filtering + innovation gating** (`|r_k| > 0.45 m` debris rejection), **1D Saint-Venant kinematic wave propagation** and Manning open-channel discharge ($Q = A \cdot n^{-1} R_h^{2/3} S_0^{1/2}$), **dynamic Dijkstra shortest-safe-path evacuation routing** on road graph $G(V, E)$, and automatic **865 MHz LoRa P2P mesh failover**.
 
 > **Live demo →** [https://aegisflood.tanisheesh.in](https://aegisflood.tanisheesh.in)
 
@@ -47,6 +47,18 @@ Single-point water-level float switches and raw ultrasonic gauges trigger only a
 https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 
 Music in the video: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, [ende.app](https://ende.app/en), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened.
+
+---
+
+## Posts about this project
+
+<p align="center">
+  <a href="https://dev.to/tanisheesh/my-flood-filter-ignores-a-false-spike-it-is-also-slow-when-the-water-really-jumps-5hnb"><img src="https://img.shields.io/badge/DEV-0A0A0A?style=flat-square&logo=devdotto&logoColor=white" alt="DEV"></a>
+  <a href="https://www.linkedin.com/feed/update/urn:li:share:7544907944853917696"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square" alt="LinkedIn"></a>
+  <a href="https://www.threads.com/@tanisheesh/post/Dhq_PjajhuF"><img src="https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white" alt="Threads"></a>
+  <a href="https://bsky.app/profile/tanisheesh.bsky.social/post/3n63e4bdr5x23"><img src="https://img.shields.io/badge/Bluesky-0285FF?style=flat-square&logo=bluesky&logoColor=white" alt="Bluesky"></a>
+  <a href="https://mastodon.social/@tanisheesh/117889184617572194"><img src="https://img.shields.io/badge/Mastodon-6364FF?style=flat-square&logo=mastodon&logoColor=white" alt="Mastodon"></a>
+</p>
 
 ---
 
@@ -64,12 +76,12 @@ Music in the video: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, [ende
 | Metric | Value | Source |
 |---|---|---|
 | River cascade span | `58.0 km` across `5` gauge stations (`830 m` → `268 m` ASL) | [`src/lib/basin-config.ts`](src/lib/basin-config.ts) |
-| Kalman innovation gate | `\|r_k\| > 0.45 m` ($3.8\sigma$) → `65×` noise covariance inflation | [`src/lib/hydrology-engine.ts`](src/lib/hydrology-engine.ts) |
+| Kalman innovation gate | `\|r_k\| > 0.45 m` → `65×` noise covariance inflation | [`src/lib/hydrology-engine.ts`](src/lib/hydrology-engine.ts) |
 | Evacuation graph $G(V, E)$ | `13` vertices (`4` zones, `6` junctions, `3` shelters) · `17` edges | [`src/lib/road-graph-config.ts`](src/lib/road-graph-config.ts) |
 | Edge submergence pruning | `3.2×` weight within `0.65 m` of flood · `w(e) = ∞` at submerge | [`src/lib/dijkstra-router.ts`](src/lib/dijkstra-router.ts) |
 | Alert API guardrails | Zod validation · `4,096`-char cap · `10 req/60s` IP limit · `10s` timeout | [`src/lib/telegram-schema.ts`](src/lib/telegram-schema.ts) |
 | Automated test suite | `34` Vitest unit/API tests + `24` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
-| Edge hardware radio & power | `865 MHz` LoRa (`168 dB`, `+20 dBm`, `< 200 ms` failover) · `14–18d` autonomy | [`src/lib/firmware-spec.ts`](src/lib/firmware-spec.ts) |
+| Edge hardware design targets (not measured) | `865 MHz` LoRa (`168 dB`, `+20 dBm`, `< 200 ms` failover) · `14–18d` autonomy | [`src/lib/firmware-spec.ts`](src/lib/firmware-spec.ts) |
 
 ---
 
@@ -87,7 +99,7 @@ Music in the video: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, [ende
 
 ## Engineering Decisions
 
-**Why run a 1D Kalman Filter with a $3.8\sigma$ Innovation Gate on the ESP32-S3 instead of a moving average?**
+**Why run a 1D Kalman Filter with a `0.45 m` Innovation Gate on the ESP32-S3 instead of a moving average?**
 A moving average introduces phase delay during rapid flash-flood surges while still getting pulled upward by a `+2.0 m` floating log reflection. By gating on the innovation residual $r_k = |z_k - \hat{x}_k^-| > 0.45\text{ m}$ and inflating measurement noise covariance $R$ by $65\times$ during physically impossible 1-second jumps, a single `+2 m` spike moves the estimate by about `1 cm` instead of `54 cm`. The tradeoff: a real `2 m` jump would take the gated filter `54` readings to follow to 90%, against `8` without the gate.
 
 **Why couple 1D Saint-Venant Kinematic Wave lag with local soil moisture saturation?**

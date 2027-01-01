@@ -11,7 +11,7 @@ Follow these rules strictly on every file you create or modify in **AegisFlood**
 - **File size limit:** Keep every file focused and **under 300 lines**. Split growing files into cohesive modules rather than expanding monoliths.
 - **Layered separation:**
   - `src/components/ui/` — pure, domain-agnostic UI primitives (`AegisFloodLogo`, `StatusBanner`, `SiteFooter`).
-  - `src/components/features/` — domain panels (`ScenarioBar`, `BasinCanvas`, `BasinGraphOverlay`, `StationSelectorBar`, `KalmanOscilloscope`, `WorkbenchControls`, `TelegramDispatchTab`, `EvacuationPanel`, `NodeSchematic`, `ProjectVideo`, `BenchmarkTable`, `QuickstartPanel`) composed from `ui/` primitives.
+  - `src/components/features/` — domain panels (`ScenarioBar`, `BasinCanvas`, `BasinGraphOverlay`, `StationSelectorBar`, `KalmanOscilloscope`, `WorkbenchControls`, `TelegramDispatchTab`, `EvacuationPanel`, `NodeSchematic`, `ProjectVideo`, `ProjectPosts`, `BenchmarkTable`, `QuickstartPanel`) composed from `ui/` primitives.
   - `src/hooks/` — reusable client hooks (`use-basin-simulation.ts`, `use-tactical-audio.ts`).
   - `src/lib/` — pure hydrological solvers (`hydrology-engine.ts`, `hydrology-step.ts`, `scenario-presets.ts`), dynamic Dijkstra router (`dijkstra-router.ts`), basin/road topology (`basin-config.ts`, `road-graph-config.ts`, `basin-types.ts`), shared status colors (`status-colors.ts`), `next/font` families (`fonts.ts`), Zod schemas & rate limiter (`telegram-schema.ts`), file export (`file-export.ts`), site origin helper (`site-config.ts`), and reference ESP32-S3 firmware (`esp32-sketch.ts`, `firmware-spec.ts`).
   - Route handlers (`src/app/api/**`) and pages (`src/app/**/page.tsx`) stay thin: validate input → call `src/lib/` → return response.
