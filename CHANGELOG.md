@@ -24,6 +24,7 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 ### 🐛 Fixed
 - Fixed the digital twin advancing its Kalman filters twice per tick and logging every alert twice in React development mode
 - Fixed the dependency auto-merge workflow failing when it labels an update whose CI failed
+- Fixed Vercel deployments failing after a push of many commits, when the last deployed commit is missing from the shallow clone
 - Corrected the `/network` description, which called the ultrasonic JSN-SR04T sensor a radar
 
 ### 🔒 Security
