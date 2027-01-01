@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BenchmarkTable } from "@/components/features/benchmark-table";
+import { ProjectPosts } from "@/components/features/project-posts";
 import { ProjectVideo } from "@/components/features/project-video";
 import { QuickstartPanel } from "@/components/features/quickstart-panel";
 import Footer from "@/components/footer";
@@ -43,7 +44,7 @@ export default function LandingPage() {
                 </strong>{" "}
                 and distributed early warning system combining{" "}
                 <code className="text-[#ff4d00]">ESP32-S3 1D Kalman filtering</code> (
-                <code className="text-[#00e676]">|r_k| &gt; 3.8σ</code> debris rejection),{" "}
+                <code className="text-[#00e676]">|r_k| &gt; 0.45 m</code> debris rejection),{" "}
                 <strong className="text-[#f2efe9] font-semibold">
                   1D Saint-Venant kinematic wave forecasting
                 </strong>{" "}
@@ -144,6 +145,8 @@ export default function LandingPage() {
         </section>
 
         <ProjectVideo />
+
+        <ProjectPosts />
 
         <section className="border-x border-b border-[#222220] bg-[#0e0e0e]">
           <div className="panel-header">
