@@ -6,7 +6,7 @@ const OPENAPI_SPEC = {
   openapi: "3.1.0",
   info: {
     title: "AegisFlood API",
-    version: "1.0.0",
+    version: "1.0",
     description:
       "Stateless health check and hardened ITU-T CAP v1.2 / Telegram emergency alert broadcast API for the AegisFlood 5-Node River Basin Hydrological Digital Twin.",
     contact: {
