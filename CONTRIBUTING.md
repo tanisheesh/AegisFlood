@@ -52,7 +52,7 @@ pnpm run dev
    ```
 
 4. **Open a pull request** targeting `main`:
-   - Use a plain-English **past-tense** PR title (e.g. `Added OpenAPI documentation for alert endpoint` — no emojis or issue hashes in PR titles).
+   - Write the PR title in the commit format below (e.g. `📚 add openapi docs for the alert endpoint`): it becomes the squash commit on `main`.
    - Fill out the PR template explaining **what** changed, **why**, and **how** it was verified.
    - Update docs, `.env.example`, or OpenAPI specs in the **same PR** when behavior changes.
 
@@ -117,7 +117,7 @@ Breaking changes add `🚨 BREAKING CHANGE: <what breaks>` in the commit body.
 - [ ] New logic/bugfixes include corresponding unit, integration, or regression tests
 - [ ] Changes follow [`AGENTS.md`](AGENTS.md) (file structure, security, and UI/a11y rules)
 - [ ] Docs, `.env.example`, OpenAPI spec, and `CHANGELOG.md` updated where relevant
-- [ ] PR title is plain-English past tense and description explains **what** and **why**
+- [ ] PR title follows the commit format and description explains **what** and **why**
 
 PRs are reviewed promptly. Feedback is always about the code, never the person.
 
@@ -128,7 +128,7 @@ PRs are reviewed promptly. Feedback is always about the code, never the person.
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

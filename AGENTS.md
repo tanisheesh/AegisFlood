@@ -13,7 +13,7 @@ Follow these rules strictly on every file you create or modify in **AegisFlood**
   - `src/components/ui/` — pure, domain-agnostic UI primitives (`AegisFloodLogo`, `StatusBanner`, `SiteFooter`).
   - `src/components/features/` — domain panels (`ScenarioBar`, `BasinCanvas`, `BasinGraphOverlay`, `StationSelectorBar`, `KalmanOscilloscope`, `WorkbenchControls`, `TelegramDispatchTab`, `EvacuationPanel`, `NodeSchematic`, `QuickstartPanel`) composed from `ui/` primitives.
   - `src/hooks/` — reusable client hooks (`use-basin-simulation.ts`, `use-tactical-audio.ts`).
-  - `src/lib/` — pure hydrological solvers (`hydrology-engine.ts`, `hydrology-step.ts`, `scenario-presets.ts`), dynamic Dijkstra router (`dijkstra-router.ts`), basin/road topology (`basin-config.ts`, `road-graph-config.ts`, `basin-types.ts`), Zod schemas & rate limiter (`telegram-schema.ts`), file export (`file-export.ts`), site origin helper (`site-config.ts`), and reference ESP32-S3 firmware (`esp32-sketch.ts`, `firmware-spec.ts`).
+  - `src/lib/` — pure hydrological solvers (`hydrology-engine.ts`, `hydrology-step.ts`, `scenario-presets.ts`), dynamic Dijkstra router (`dijkstra-router.ts`), basin/road topology (`basin-config.ts`, `road-graph-config.ts`, `basin-types.ts`), shared status colors (`status-colors.ts`), Zod schemas & rate limiter (`telegram-schema.ts`), file export (`file-export.ts`), site origin helper (`site-config.ts`), and reference ESP32-S3 firmware (`esp32-sketch.ts`, `firmware-spec.ts`).
   - Route handlers (`src/app/api/**`) and pages (`src/app/**/page.tsx`) stay thin: validate input → call `src/lib/` → return response.
 - **Physics & firmware consistency:** Keep Kalman parameters (`KALMAN_Q = 0.008`, `KALMAN_R = 0.080`, `INNOVATION_GATE_M = 0.450`, `65×` covariance inflation), Saint-Venant/Manning formulas, and road graph $G(V, E)$ edge thresholds consistent across `src/lib/`, `src/app/how-it-works/page.tsx`, and `src/lib/esp32-sketch.ts`.
 - **Reusability (Rule of Two):** Extract any repeated UI pattern, helper, SVG mark, or file-download handler used 2+ times into a shared primitive/module. Prefer props composition over boolean flag explosion.
@@ -90,7 +90,7 @@ coderabbit review --agent --uncommitted   # or --base main --gate major
 ## 6. Git & Commit Rules
 
 - **Atomic commits:** `<emoji> [#issue] [scope:] <present tense lowercase message>` (see `CONTRIBUTING.md`).
-- **PRs:** Use plain-English **past-tense** PR titles, fill the PR template, and include docs / `.env.example` / tests in the same PR.
+- **PRs:** Use the commit format for PR titles too (the title becomes the squash commit on `main`), fill the PR template, and include docs / `.env.example` / tests in the same PR.
 - **Safety:** Never force-push or run `git reset --hard` on `main`. Record any production rollback SHA and reason in a commit or PR.
 
 ---
@@ -100,7 +100,7 @@ coderabbit review --agent --uncommitted   # or --base main --gate major
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

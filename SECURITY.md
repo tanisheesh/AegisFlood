@@ -50,7 +50,7 @@ This repository runs continuous automated checks to reduce attack surface before
 | Layer | Control |
 |---|---|
 | **Static Analysis (SAST)** | GitHub CodeQL scans on pull requests, pushes to `main`, and weekly schedule |
-| **Secret Prevention** | Gitleaks workflow + GitHub Secret Scanning, Push Protection, non-provider patterns & validity checks |
+| **Secret Prevention** | Gitleaks workflow + GitHub Secret Scanning & Push Protection |
 | **Supply Chain** | Dependency Review PR gate (blocking high/critical CVEs & incompatible licenses) + automated Renovate security updates |
 | **Runtime Hardening** | Zod boundary validation & `10 req/60s` sliding-window IP rate limit on `/api/telegram`, SSRF-pinned `api.telegram.org` host with `10s` timeout, server-only secrets, and HTTP security headers (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) |
 
@@ -85,7 +85,7 @@ This repository runs continuous automated checks to reduce attack surface before
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 
