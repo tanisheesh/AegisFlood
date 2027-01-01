@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "AegisFlood"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Poddar"
+    given-names: "Tanish"
+    email: "hi@tanisheesh.in"
+    orcid: "https://orcid.org/0009-0008-3809-4192"
+    website: "https://tanisheesh.in"
+repository-code: "https://github.com/tanisheesh/AegisFlood"
+url: "https://aegisflood.tanisheesh.in"
+abstract: "A browser-based digital twin of a river basin with five simulated gauge stations. It filters water level readings with a gated one-dimensional Kalman filter, forecasts flood waves with a simplified kinematic model, and recomputes evacuation routes with Dijkstra's algorithm when bridges flood. Reference ESP32-S3 firmware is included. All scenarios are synthetic: it has not been validated against real river data or field hardware and is not an official warning system."
+keywords:
+  - "flood early warning"
+  - "digital twin"
+  - "Kalman filter"
+  - "evacuation routing"
+  - "ESP32"
+  - "LoRa"
+license: GPL-3.0-or-later
+version: "1.0"
+date-released: "2027-01-02"

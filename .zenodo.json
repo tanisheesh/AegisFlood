@@ -1,0 +1,28 @@
+{
+  "title": "AegisFlood: a browser-based digital twin for river flood early warning",
+  "description": "A browser-based digital twin of a river basin with five simulated gauge stations. It filters water level readings with a gated one-dimensional Kalman filter, forecasts flood waves with a simplified kinematic model, and recomputes evacuation routes with Dijkstra's algorithm when bridges flood. Reference ESP32-S3 firmware is included. All scenarios are synthetic: it has not been validated against real river data or field hardware and is not an official warning system.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "GPL-3.0-or-later",
+  "creators": [
+    {
+      "name": "Poddar, Tanish",
+      "orcid": "0009-0008-3809-4192"
+    }
+  ],
+  "keywords": [
+    "flood early warning",
+    "digital twin",
+    "Kalman filter",
+    "evacuation routing",
+    "ESP32",
+    "LoRa"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tanisheesh/AegisFlood",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
