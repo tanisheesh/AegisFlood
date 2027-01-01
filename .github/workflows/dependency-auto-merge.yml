@@ -7,7 +7,9 @@
 # Flow: Renovate opens a PR (via BOT_TOKEN) → CI runs → when CI finishes,
 # this workflow checks the PR was opened by BOT_USERNAME (or Dependabot) and
 # that CI passed, then squash-merges it using BOT_TOKEN so commit authorship
-# and Contributors credit stay on your custom bot account.
+# and Contributors credit stay on your custom bot account. If another required
+# check (e.g. CodeQL on public repos) is still running, it enables GitHub
+# auto-merge instead, so the PR merges as soon as that check passes.
 #
 # AUTO_MERGE_MAJOR: "true"  → merge every update that passes CI (default)
 #                   "false" → only auto-merge minor/patch; majors wait for you
@@ -18,10 +20,6 @@ on:
   workflow_run:
     workflows: ["CI"]
     types: [completed]
-
-concurrency:
-  group: dependency-auto-merge
-  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -69,8 +67,10 @@ jobs:
           gh label create needs-review -R "$REPO" --color D93F0B \
             --description "Needs manual review" 2>/dev/null || true
 
+          # Labels go through REST: `gh pr edit` also needs the read:org scope, which a
+          # repo + workflow BOT_TOKEN does not have.
           if [ "$CONCLUSION" != "success" ]; then
-            gh pr edit "$pr" -R "$REPO" --add-label needs-review
+            gh api "repos/$REPO/issues/$pr/labels" -f "labels[]=needs-review" --silent
             gh pr comment "$pr" -R "$REPO" --body "⚠️ CI failed on this update, so it wasn't auto-merged. It will be listed in the weekly maintenance report."
             exit 0
           fi
@@ -81,25 +81,21 @@ jobs:
           fi
 
           if [ "$is_major" = "true" ] && [ "$AUTO_MERGE_MAJOR" != "true" ]; then
-            gh pr edit "$pr" -R "$REPO" --add-label needs-review
+            gh api "repos/$REPO/issues/$pr/labels" -f "labels[]=needs-review" --silent
             gh pr comment "$pr" -R "$REPO" --body "🚨 Major version update. CI passed, but it's waiting for a manual review (AUTO_MERGE_MAJOR is off)."
             exit 0
           fi
 
-          merged=false
-          for attempt in 1 2 3; do
-            if gh pr merge "$pr" -R "$REPO" --squash --delete-branch; then
-              merged=true
-              break
-            fi
-            echo "Merge attempt $attempt failed (base branch may have just updated); retrying in 5s..."
-            sleep 5
-          done
-          if [ "$merged" != true ]; then
-            echo "❌ Failed to merge #$pr after 3 attempts."
-            exit 1
+          # CodeQL is a required check on public repos ("Protect main" ruleset) and often
+          # finishes after CI, so a direct merge can be rejected. Fall back to auto-merge
+          # (enabled on the repo by setup-github-repo.ps1); the head branch is still
+          # deleted on merge by the repo's delete_branch_on_merge setting.
+          if gh pr merge "$pr" -R "$REPO" --squash --delete-branch; then
+            echo "✅ Merged #$pr"
+          else
+            gh pr merge "$pr" -R "$REPO" --squash --auto
+            echo "⏳ Auto-merge enabled on #$pr; GitHub merges it once the remaining required checks pass."
           fi
-          echo "✅ Merged #$pr"
 
 # ──────────────────────────────────────────────────────────────────────────
 #  Tanish Poddar

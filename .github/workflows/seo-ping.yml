@@ -6,6 +6,10 @@
 #
 # Runs on push to main/master (or manual dispatch) whenever INDEXNOW_KEY
 # repo variable is set and the repo has a live https:// homepage URL.
+#
+# On Vercel it first waits until the pushed commit is deployed, so the sitemap it
+# reads is the new one. Sites on other hosts have no Vercel status: it goes on
+# after two minutes.
 
 name: Search indexing ping
 
@@ -20,13 +24,39 @@ on:
 
 permissions:
   contents: read
+  statuses: read
 
 jobs:
   ping:
     if: vars.INDEXNOW_KEY != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      - name: Wait for the Vercel deployment of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUSES: repos/${{ github.repository }}/commits/${{ github.sha }}/status
+        run: |
+          # Several Vercel projects on one repo report as "Vercel – <project>".
+          filter='[.statuses[] | select(.context | startswith("Vercel")) | .state]
+            | if length == 0 then "none"
+              elif any(. == "failure" or . == "error") then "failure"
+              elif all(. == "success") then "success"
+              else "pending" end'
+          for try in $(seq 1 60); do
+            state=$(gh api "$STATUSES" --jq "$filter") || state="unknown"
+            echo "Vercel: $state"
+            case "$state" in
+              success) exit 0 ;;
+              failure) echo "::error::The Vercel deployment failed, nothing to submit."; exit 1 ;;
+              none) if [ "$try" -ge 12 ]; then echo "::notice::No Vercel deployment for this commit; submitting the live site."; exit 0; fi ;;
+            esac
+            sleep 10
+          done
+          echo "::error::The Vercel deployment did not finish within ten minutes."
+          exit 1
+
       - name: Notify IndexNow and Bing Webmaster
         env:
           GH_TOKEN: ${{ github.token }}
