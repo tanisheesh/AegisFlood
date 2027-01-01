@@ -8,24 +8,38 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 
 ## [Unreleased]
 
+---
+
+## [1.0] — 2027-01-02
+
 ### ✨ Added
+- 5-Node River Basin Hydrological Digital Twin (`NODE-01 Devprayag` to `NODE-05 Roorkee`) with 1D Saint-Venant kinematic wave propagation and Manning open-channel discharge solver
+- Edge 1D Kalman Filter with $3.8\sigma$ innovation gate (`|r_k| > 0.45 m`) to reject floating timber and acoustic debris spikes
+- In-browser ESP32-S3 C++ firmware constant patcher (`KALMAN_Q`, `KALMAN_R`, `INNOVATION_GATE_M`) and pre-warmed dual-trace oscilloscope with multi-horizon (`+15m`, `+30m`, `+60m`, `+120m`) forecast strip and `.CSV` / `.JSON` blackbox export
+- Dynamic Dijkstra shortest-safe-path evacuation router on road graph $G(V, E)$ connecting 4 floodplain settlements (`V1–V4`) to 3 high-ground NDRF shelters (`S1–S3`)
+- Interactive Node Topology & Fault Diagnosis workbench (`/network`) with downloadable production ESP32-S3 + SX1276 LoRa `.ino` firmware
+- ITU-T CAP v1.2 and live Telegram Bot emergency broadcast endpoint (`/api/telegram`)
+- Dynamic OpenGraph (`1200x630`), Twitter card, and Apple touch icon generators in the NDRF Tactical Blaze (`#FF4D00`) industrial theme
 - Added interactive OpenAPI 3.1 API documentation (`GET /api/openapi.json` + Scalar UI at `/api-docs`)
 - Added SEO & AI search baseline: `/llms.txt`, `/indexnow-key.txt`, AI-crawler-friendly `robots.txt`, static-dated `sitemap.xml`, per-page self-referencing canonicals, and automated `seo-ping.yml` indexing workflow
 - Added hosted portfolio site shell: dynamic `SiteFooter` (`src/components/ui/site-footer.tsx`) with live `/api/health` status check, Sponsor & Buy Me a Coffee links, grounded `/privacy` and `/terms` pages, real HTTP `404` (`not-found.tsx`), error boundary (`error.tsx`), `ACCESSIBILITY.md`, and `.github/FUNDING.yml`
 - Embedded `AegisFlood-Demo.mp4` launch demo video in `README.md`
 - Upgraded `GET /api/health` to standard `{ status: "ok", ok: true, service, version, uptimeSeconds, timestamp, checks }` contract with `Cache-Control: no-store, max-age=0`
-- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `33` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `22` Playwright E2E, SEO, footer & `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
+- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `34` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `24` Playwright E2E, SEO, footer & `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
 - Added `NEXT_PUBLIC_SITE_URL` origin resolution (`src/lib/site-config.ts`) across metadata, `robots.ts`, `sitemap.ts`, and `llms.txt`
+- Added the demo video with captions to the homepage, and citation metadata (`CITATION.cff`, `.zenodo.json`)
 
 ### 🎊 Improved
 - Made `/api-docs` readable for crawlers without JavaScript (description, canonical, endpoint list) and allowed `/api/openapi.json` in `robots.txt`
 - Shortened page titles to under 60 characters and fitted descriptions to 150–160 characters
+- Self-hosted the fonts with `next/font`, so pages no longer wait for Google Fonts
 
 ### 🐛 Fixed
 - Fixed the digital twin advancing its Kalman filters twice per tick and logging every alert twice in React development mode
 - Fixed the dependency auto-merge workflow failing when it labels an update whose CI failed
 - Fixed Vercel deployments failing after a push of many commits, when the last deployed commit is missing from the shallow clone
 - Corrected the `/network` description, which called the ultrasonic JSN-SR04T sensor a radar
+- Corrected the claim that the Kalman gate follows real flood waves without lag; the measured tradeoff is now stated and tested
 
 ### 🔒 Security
 - Replaced Telegram-token-shaped test strings with values built at runtime, and added a test that blocks new ones
@@ -42,19 +56,6 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 ### 👆 Dependencies
 - Added `zod`, `@biomejs/biome`, `vitest`, `@playwright/test`, and `@axe-core/playwright`
 - Updated GitHub Actions and minor/patch npm dependencies, including Next.js, TypeScript, Biome, and Playwright
-
----
-
-## [1.0] — 2026-11-03
-
-### ✨ Added
-- 5-Node River Basin Hydrological Digital Twin (`NODE-01 Devprayag` to `NODE-05 Roorkee`) with 1D Saint-Venant kinematic wave propagation and Manning open-channel discharge solver
-- Edge 1D Kalman Filter with $3.8\sigma$ innovation gate (`|r_k| > 0.45 m`) to reject floating timber and acoustic debris spikes without phase lag
-- In-browser ESP32-S3 C++ firmware constant patcher (`KALMAN_Q`, `KALMAN_R`, `INNOVATION_GATE_M`) and pre-warmed dual-trace oscilloscope with multi-horizon (`+15m`, `+30m`, `+60m`, `+120m`) forecast strip and `.CSV` / `.JSON` blackbox export
-- Dynamic Dijkstra shortest-safe-path evacuation router on road graph $G(V, E)$ connecting 4 floodplain settlements (`V1–V4`) to 3 high-ground NDRF shelters (`S1–S3`)
-- Interactive Node Topology & Fault Diagnosis workbench (`/network`) with downloadable production ESP32-S3 + SX1276 LoRa `.ino` firmware
-- ITU-T CAP v1.2 and live Telegram Bot emergency broadcast endpoint (`/api/telegram`)
-- Dynamic OpenGraph (`1200x630`), Twitter card, and Apple touch icon generators in the NDRF Tactical Blaze (`#FF4D00`) industrial theme
 
 ---
 

@@ -83,6 +83,8 @@ src/
       telegram-dispatch-tab.tsx Accessible Telegram credential form & status/retry banner
       evacuation-panel.tsx   Dynamic Dijkstra routing table & rolling CAP v1.2 event log
       node-schematic.tsx     Interactive ESP32-S3 + LoRa + MPPT hardware schematic
+      project-video.tsx      Demo video with captions and VideoObject JSON-LD
+      benchmark-table.tsx    Gauge architecture comparison table
       quickstart-panel.tsx   Interactive firmware / pinout / pnpm CLI quickstart tabs
   hooks/
     use-basin-simulation.ts  Simulation loop, scenario transitions & rolling telemetry state
@@ -98,6 +100,7 @@ src/
     firmware-spec.ts / esp32-sketch.ts / landing-spec.ts
     telegram-schema.ts       Zod dispatch schema + sliding-window IP rate limiter
     file-export.ts           Shared CSV formatter & Blob download helper
+    fonts.ts                 Self-hosted next/font families
     status-colors.ts         Shared station status color map
     site-config.ts           NEXT_PUBLIC_SITE_URL origin resolver
     aegisflood-data.ts       Barrel re-export for domain modules

@@ -83,8 +83,8 @@ pnpm run lint          # biome lint
 pnpm run format:check  # biome format
 pnpm run typecheck     # tsc --noEmit
 pnpm run build         # next build (Turbopack)
-pnpm test              # vitest run (33 unit + API integration tests)
-pnpm run test:e2e      # playwright test (22 desktop/mobile smoke + SEO/footer + WCAG AA a11y checks)
+pnpm test              # vitest run (34 unit + API integration tests)
+pnpm run test:e2e      # playwright test (24 desktop/mobile smoke + SEO/footer + WCAG AA a11y checks)
 ```
 
 *(First-time E2E browser install: `npx playwright install --with-deps`. If `coderabbit` CLI is installed: `coderabbit review --agent --uncommitted`.)*

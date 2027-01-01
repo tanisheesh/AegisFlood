@@ -45,6 +45,8 @@ Single-point water-level float switches and raw ultrasonic gauges trigger only a
 
 https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 
+Music in the video: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, [ende.app](https://ende.app/en), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened.
+
 ---
 
 ## What you get
@@ -65,7 +67,7 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 | Evacuation graph $G(V, E)$ | `13` vertices (`4` zones, `6` junctions, `3` shelters) · `17` edges | [`src/lib/road-graph-config.ts`](src/lib/road-graph-config.ts) |
 | Edge submergence pruning | `3.2×` weight within `0.65 m` of flood · `w(e) = ∞` at submerge | [`src/lib/dijkstra-router.ts`](src/lib/dijkstra-router.ts) |
 | Alert API guardrails | Zod validation · `4,096`-char cap · `10 req/60s` IP limit · `10s` timeout | [`src/lib/telegram-schema.ts`](src/lib/telegram-schema.ts) |
-| Automated test suite | `33` Vitest unit/API tests + `22` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
+| Automated test suite | `34` Vitest unit/API tests + `24` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
 | Edge hardware radio & power | `865 MHz` LoRa (`168 dB`, `+20 dBm`, `< 200 ms` failover) · `14–18d` autonomy | [`src/lib/firmware-spec.ts`](src/lib/firmware-spec.ts) |
 
 ---
@@ -85,7 +87,7 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 ## Engineering Decisions
 
 **Why run a 1D Kalman Filter with a $3.8\sigma$ Innovation Gate on the ESP32-S3 instead of a moving average?**
-A moving average introduces phase delay during rapid flash-flood surges while still getting pulled upward by a `+2.0 m` floating log reflection. By gating on the innovation residual $r_k = |z_k - \hat{x}_k^-| > 0.45\text{ m}$ and inflating measurement noise covariance $R$ by $65\times$ during physically impossible 1-second jumps, the edge Kalman filter tracks genuine flood waves without lag while rejecting debris spikes.
+A moving average introduces phase delay during rapid flash-flood surges while still getting pulled upward by a `+2.0 m` floating log reflection. By gating on the innovation residual $r_k = |z_k - \hat{x}_k^-| > 0.45\text{ m}$ and inflating measurement noise covariance $R$ by $65\times$ during physically impossible 1-second jumps, a single `+2 m` spike moves the estimate by about `1 cm` instead of `54 cm`. The tradeoff: a real `2 m` jump would take the gated filter `54` readings to follow to 90%, against `8` without the gate.
 
 **Why couple 1D Saint-Venant Kinematic Wave lag with local soil moisture saturation?**
 Downstream flooding is governed by upstream discharge travel time ($c_k = \frac{5}{3}v$) and catchment infiltration capacity. Scaling incoming kinematic wave surges by a soil-saturation runoff coefficient $C_r(\theta_v) \in [1.0, 1.6]$ allows the digital twin to project downstream danger-mark breaches across `+15m` to `+120m` horizons before local water levels rise.
