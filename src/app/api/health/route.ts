@@ -21,7 +21,7 @@ export async function GET() {
       status: isHealthy ? "ok" : "degraded",
       ok: isHealthy,
       service: "aegisflood",
-      version: "1.0",
+      version: "1.1",
       uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
       timestamp: new Date().toISOString(),
       checks,

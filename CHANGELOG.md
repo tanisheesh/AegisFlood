@@ -8,11 +8,16 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 
 ## [Unreleased]
 
+---
+
+## [1.1] — 2027-01-02
+
 ### ✨ Added
 - Added links to the posts about the project to the homepage and `README.md`, and the Zenodo DOI and citation to `README.md`
 - Added the social preview image to `/api-docs`
 
 ### 🐛 Fixed
+- Removed the remaining claim in `docs/DECISIONS.md` that the Kalman gate follows real surges without lag
 - Replaced the unsupported "3.8σ" label of the Kalman gate with its real threshold of `0.45 m`
 - Marked the firmware as a reference that has not been tested on hardware, and its cycle time, failover time and battery autonomy as design targets
 
@@ -67,7 +72,8 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and vers
 
 ---
 
-[Unreleased]: https://github.com/tanisheesh/AegisFlood/compare/v1.0...HEAD
+[Unreleased]: https://github.com/tanisheesh/AegisFlood/compare/v1.1...HEAD
+[1.1]: https://github.com/tanisheesh/AegisFlood/compare/v1.0...v1.1
 [1.0]: https://github.com/tanisheesh/AegisFlood/releases/tag/v1.0
 
 ---

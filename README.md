@@ -121,7 +121,7 @@ Upgrade the 1D cross-sectional Saint-Venant solver to a 2D shallow-water WebGPU 
   author    = "Poddar, Tanish",
   title     = "AegisFlood: a browser-based digital twin for river flood early warning",
   year      = "2027",
-  version   = "1.0",
+  version   = "1.1",
   publisher = "Zenodo",
   doi       = "10.5281/zenodo.25882050",
   url       = "https://doi.org/10.5281/zenodo.25882050"
