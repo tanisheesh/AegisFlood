@@ -9,7 +9,10 @@ import {
   type KalmanParams,
   type NodeLiveState,
   stepEdgeKalman,
+  type TelemetrySample,
 } from "@/lib/aegisflood-data";
+
+const MAX_HISTORY_SAMPLES = 50;
 
 export interface WavePacket {
   targetIdx: number;
@@ -177,4 +180,29 @@ export function advanceBasinTick(input: SimulationStepInput): SimulationStepResu
   });
 
   return { nextNodes, nextWaveQueue, triggeredAlerts, shouldBeepCritical };
+}
+
+export function appendTelemetry(
+  history: Record<string, TelemetrySample[]>,
+  nodes: NodeLiveState[],
+  tick: number,
+  ts: string,
+): Record<string, TelemetrySample[]> {
+  const updated = { ...history };
+  for (const node of nodes) {
+    const sample: TelemetrySample = {
+      tick,
+      ts,
+      nodeId: node.id,
+      rawStageM: node.rawSensorLevelM,
+      kalmanStageM: node.kalmanLevelM,
+      forecast60M: node.forecast60m,
+      residualM: node.innovationResidualM,
+      dischargeM3s: node.dischargeM3s,
+      rainfallMmHr: node.rainfallMmHr,
+      anomalyRejected: node.isAnomalyRejected,
+    };
+    updated[node.id] = [...(updated[node.id] ?? []), sample].slice(-MAX_HISTORY_SAMPLES);
+  }
+  return updated;
 }

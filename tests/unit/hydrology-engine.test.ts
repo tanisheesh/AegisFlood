@@ -13,7 +13,7 @@ import {
   stepEdgeKalman,
 } from "@/lib/aegisflood-data";
 import { formatTelemetryCsv } from "@/lib/file-export";
-import { advanceBasinTick } from "@/lib/hydrology-step";
+import { advanceBasinTick, appendTelemetry } from "@/lib/hydrology-step";
 
 describe("1D Edge Kalman filter & innovation gate", () => {
   it("tracks smooth river stage rises without rejecting valid hydrological motion", () => {
@@ -129,5 +129,21 @@ describe("Manning open-channel discharge, runoff & forecasting", () => {
     const csvLines = formatTelemetryCsv(history).split("\n");
     expect(csvLines).toHaveLength(31);
     expect(csvLines[0]).toContain("kalman_stage_m");
+  });
+
+  it("appends one telemetry sample per node, caps history, and leaves the input untouched", () => {
+    const nodes = createInitialNodesState();
+    const before = createPrewarmedHistory();
+    let history = before;
+    for (let tick = 1; tick <= 60; tick++) {
+      history = appendTelemetry(history, nodes, tick, "12:00:00");
+    }
+
+    expect(before["NODE-03"]).toHaveLength(30);
+    expect(Object.keys(history)).toHaveLength(5);
+    expect(history["NODE-03"]).toHaveLength(50);
+    expect(history["NODE-03"].map((s) => s.tick)).toEqual(
+      Array.from({ length: 50 }, (_, i) => i + 11),
+    );
   });
 });

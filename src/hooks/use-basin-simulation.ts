@@ -12,7 +12,7 @@ import {
   type NodeLiveState,
   type TelemetrySample,
 } from "@/lib/aegisflood-data";
-import { advanceBasinTick, type WavePacket } from "@/lib/hydrology-step";
+import { advanceBasinTick, appendTelemetry, type WavePacket } from "@/lib/hydrology-step";
 import {
   buildScenarioTransition,
   resetBasinToNominal,
@@ -49,9 +49,15 @@ export function useBasinSimulation(playTacticalBeep: (freq: number, durationSec:
   const kalmanInternalRef = useRef<Record<string, KalmanInternalState>>(createInitialKalmanMap());
 
   const [nodesState, setNodesState] = useState<NodeLiveState[]>(createInitialNodesState);
+  const nodesRef = useRef(nodesState);
   const [historyByNode, setHistoryByNode] =
     useState<Record<string, TelemetrySample[]>>(createPrewarmedHistory);
   const [alerts, setAlerts] = useState<CapAlertItem[]>([INITIAL_ALERT]);
+
+  const commitNodes = useCallback((nextNodes: NodeLiveState[]) => {
+    nodesRef.current = nextNodes;
+    setNodesState(nextNodes);
+  }, []);
 
   const pushAlert = useCallback(
     (severity: CapAlertItem["severity"], nodeId: string, title: string, detail: string) => {
@@ -81,52 +87,31 @@ export function useBasinSimulation(playTacticalBeep: (freq: number, durationSec:
       setTickCount(tick);
       const nowStr = new Date().toTimeString().slice(0, 8);
 
-      setNodesState((prevNodes) => {
-        const result = advanceBasinTick({
-          tick,
-          prevNodes,
-          kalmanMap: kalmanInternalRef.current,
-          waveQueue: waveQueueRef.current,
-          rainMmHr,
-          damReleaseM3s,
-          debrisFaultNode,
-          cellularDown,
-          kalmanParams,
-          dangerOffsetM,
-        });
-
-        waveQueueRef.current = result.nextWaveQueue;
-        for (const alert of result.triggeredAlerts) {
-          pushAlert(alert.severity, alert.nodeId, alert.title, alert.detail);
-        }
-        if (result.shouldBeepCritical) {
-          playTacticalBeep(660, 0.22);
-        }
-
-        setHistoryByNode((prevHist) => {
-          const updated: Record<string, TelemetrySample[]> = { ...prevHist };
-          for (const n of result.nextNodes) {
-            const arr = updated[n.id] ? [...updated[n.id]] : [];
-            arr.push({
-              tick,
-              ts: nowStr,
-              nodeId: n.id,
-              rawStageM: n.rawSensorLevelM,
-              kalmanStageM: n.kalmanLevelM,
-              forecast60M: n.forecast60m,
-              residualM: n.innovationResidualM,
-              dischargeM3s: n.dischargeM3s,
-              rainfallMmHr: n.rainfallMmHr,
-              anomalyRejected: n.isAnomalyRejected,
-            });
-            if (arr.length > 50) arr.shift();
-            updated[n.id] = arr;
-          }
-          return updated;
-        });
-
-        return result.nextNodes;
+      // Solved outside the state updaters: React may run an updater twice, which
+      // would advance the Kalman filters and wave queue two steps per tick.
+      const result = advanceBasinTick({
+        tick,
+        prevNodes: nodesRef.current,
+        kalmanMap: kalmanInternalRef.current,
+        waveQueue: waveQueueRef.current,
+        rainMmHr,
+        damReleaseM3s,
+        debrisFaultNode,
+        cellularDown,
+        kalmanParams,
+        dangerOffsetM,
       });
+
+      waveQueueRef.current = result.nextWaveQueue;
+      commitNodes(result.nextNodes);
+      setHistoryByNode((prevHist) => appendTelemetry(prevHist, result.nextNodes, tick, nowStr));
+
+      for (const alert of result.triggeredAlerts) {
+        pushAlert(alert.severity, alert.nodeId, alert.title, alert.detail);
+      }
+      if (result.shouldBeepCritical) {
+        playTacticalBeep(660, 0.22);
+      }
     }, intervalMs);
 
     return () => clearInterval(timer);
@@ -139,6 +124,7 @@ export function useBasinSimulation(playTacticalBeep: (freq: number, durationSec:
     cellularDown,
     kalmanParams,
     dangerOffsetM,
+    commitNodes,
     pushAlert,
     playTacticalBeep,
   ]);
@@ -158,10 +144,9 @@ export function useBasinSimulation(playTacticalBeep: (freq: number, durationSec:
       if (transition.resetNominal) {
         const reset = resetBasinToNominal();
         kalmanInternalRef.current = reset.kalmanMap;
-        setNodesState(reset.nodes);
+        commitNodes(reset.nodes);
       } else if (transition.mutateNodes) {
-        const mutator = transition.mutateNodes;
-        setNodesState((prev) => mutator(prev, kalmanInternalRef.current));
+        commitNodes(transition.mutateNodes(nodesRef.current, kalmanInternalRef.current));
       }
 
       pushAlert(
@@ -171,7 +156,7 @@ export function useBasinSimulation(playTacticalBeep: (freq: number, durationSec:
         transition.alert.detail,
       );
     },
-    [cellularDown, pushAlert],
+    [cellularDown, commitNodes, pushAlert],
   );
 
   const flashFirmware = useCallback(
