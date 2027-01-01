@@ -55,6 +55,7 @@ Music in the video: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, [ende
 <p align="center">
   <a href="https://dev.to/tanisheesh/my-flood-filter-ignores-a-false-spike-it-is-also-slow-when-the-water-really-jumps-5hnb"><img src="https://img.shields.io/badge/DEV-0A0A0A?style=flat-square&logo=devdotto&logoColor=white" alt="DEV"></a>
   <a href="https://www.linkedin.com/feed/update/urn:li:share:7544907944853917696"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square" alt="LinkedIn"></a>
+  <a href="https://x.com/tanisheeshh/status/2139144516489867551"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
   <a href="https://www.threads.com/@tanisheesh/post/Dhq_PjajhuF"><img src="https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white" alt="Threads"></a>
   <a href="https://bsky.app/profile/tanisheesh.bsky.social/post/3n63e4bdr5x23"><img src="https://img.shields.io/badge/Bluesky-0285FF?style=flat-square&logo=bluesky&logoColor=white" alt="Bluesky"></a>
   <a href="https://mastodon.social/@tanisheesh/117889184617572194"><img src="https://img.shields.io/badge/Mastodon-6364FF?style=flat-square&logo=mastodon&logoColor=white" alt="Mastodon"></a>
