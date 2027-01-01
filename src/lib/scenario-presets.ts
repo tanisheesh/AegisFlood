@@ -9,12 +9,7 @@ import {
 import type { WavePacket } from "@/lib/hydrology-step";
 
 export type ScenarioId =
-  | "nominal"
-  | "cloudburst"
-  | "dam_release"
-  | "debris_fault"
-  | "lora_failover"
-  | "compound";
+  "nominal" | "cloudburst" | "dam_release" | "debris_fault" | "lora_failover" | "compound";
 
 export const SCENARIO_OPTIONS: ReadonlyArray<{ id: ScenarioId; label: string }> = [
   { id: "nominal", label: "01 // NOMINAL FLOW" },

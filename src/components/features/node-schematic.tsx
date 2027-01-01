@@ -1,11 +1,7 @@
 "use client";
 
 export type NodeFaultType =
-  | "nominal"
-  | "debris_echo"
-  | "cellular_blackout"
-  | "lora_airtime"
-  | "solar_brownout";
+  "nominal" | "debris_echo" | "cellular_blackout" | "lora_airtime" | "solar_brownout";
 
 interface NodeSchematicProps {
   activeFault: NodeFaultType;
