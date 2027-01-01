@@ -16,7 +16,7 @@ const MATHEMATICAL_LAWS = [
     title: "1D KALMAN FILTER WITH 3.8σ INNOVATION GATE DEBRIS REJECTION",
     formula:
       "P_k⁻ = P_{k-1} + Q  |  R_eff = 65·R if |z_k - x̂_k⁻| > 0.45m else R  |  K_k = P_k⁻/(P_k⁻ + R_eff)  |  x̂_k = x̂_k⁻ + K_k(z_k - x̂_k⁻)",
-    desc: "Physical rivers cannot rise by >0.45 m within a 1-second sampling interval. When floating logs or debris cause a sudden spike in z_k, the innovation gate scales measurement noise covariance R by 65x, driving Kalman gain K_k near zero so the state estimate x̂_k remains uncorrupted.",
+    desc: "Physical rivers cannot rise by >0.45 m within a 1-second sampling interval. When floating logs or debris cause a sudden spike in z_k, the innovation gate scales measurement noise covariance R by 65x, driving Kalman gain K_k near zero so a single +2 m spike moves the state estimate x̂_k by about 1 cm.",
   },
   {
     code: "LAW 03 // OPEN-CHANNEL FLOW",
@@ -83,7 +83,7 @@ const LIMITATIONS_VS_FUTURE = [
 const ENGINEERING_QA = [
   {
     q: "Why run a 1D Kalman Filter with an Innovation Gate on the ESP32-S3 instead of a simple moving average?",
-    a: "A N-sample moving average introduces phase lag during genuine flash-flood surges while still getting pulled upward by a +2.0m floating timber reflection. By gating on the innovation residual |z_k - x̂_k⁻| > 0.45m and inflating measurement covariance R by 65x only during physically impossible 1-second jumps, the Kalman filter achieves zero-lag tracking of real flood waves while completely rejecting debris spikes.",
+    a: "A N-sample moving average introduces phase lag during genuine flash-flood surges while still getting pulled upward by a +2.0m floating timber reflection. By gating on the innovation residual |z_k - x̂_k⁻| > 0.45m and inflating measurement covariance R by 65x only during physically impossible 1-second jumps, a single +2 m spike moves the estimate by about 1 cm instead of 54 cm. The tradeoff: if the water really jumped by 2 m, the gated filter would need 54 readings to follow 90% of it, against 8 without the gate, and an echo that stays for 20 readings still pulls the estimate up by 60 cm.",
   },
   {
     q: "Why model evacuation routing as a dynamic weighted graph G(V, E) rather than static map directions?",

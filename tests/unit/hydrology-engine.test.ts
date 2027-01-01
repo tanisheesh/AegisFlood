@@ -99,6 +99,29 @@ describe("Manning open-channel discharge, runoff & forecasting", () => {
     ).toBe("CRITICAL");
   });
 
+  it("holds against a one-sample spike, at the cost of following a real jump slowly", () => {
+    const settle = () => {
+      let state = { x: 2.9, p: 1, k: 0, prevX: 2.9 };
+      for (let i = 0; i < 200; i++) {
+        state = stepEdgeKalman(state, 2.9, DEFAULT_KALMAN_PARAMS).nextState;
+      }
+      return state;
+    };
+    const samplesToFollow = (innovationGateM: number) => {
+      let state = settle();
+      for (let n = 1; n <= 200; n++) {
+        state = stepEdgeKalman(state, 4.9, { ...DEFAULT_KALMAN_PARAMS, innovationGateM }).nextState;
+        if (state.x - 2.9 >= 0.9 * 2) return n;
+      }
+      return Number.POSITIVE_INFINITY;
+    };
+
+    const spike = stepEdgeKalman(settle(), 4.9, DEFAULT_KALMAN_PARAMS);
+    expect(spike.nextState.x - 2.9).toBeCloseTo(0.011, 3);
+    expect(samplesToFollow(DEFAULT_KALMAN_PARAMS.innovationGateM)).toBe(54);
+    expect(samplesToFollow(Number.POSITIVE_INFINITY)).toBe(8);
+  });
+
   it("advances a deterministic basin tick, queues waves, rejects debris, and exports valid CSV", () => {
     const prevNodes = createInitialNodesState();
     const kalmanMap = createInitialKalmanMap();
