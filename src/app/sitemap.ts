@@ -7,10 +7,10 @@ const STATIC_ROUTES: Array<{
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 }> = [
-  { path: "/", lastModified: "2027-01-01", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/", lastModified: "2027-01-02", changeFrequency: "weekly", priority: 1.0 },
   { path: "/playground", lastModified: "2027-01-01", changeFrequency: "weekly", priority: 0.9 },
   { path: "/network", lastModified: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/how-it-works", lastModified: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/how-it-works", lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.8 },
   { path: "/api-docs", lastModified: "2027-01-01", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy", lastModified: "2027-01-01", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2027-01-01", changeFrequency: "yearly", priority: 0.3 },

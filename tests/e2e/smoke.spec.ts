@@ -95,6 +95,20 @@ test.describe("smoke, layout, SEO, and accessibility", () => {
     expect(await docsRes.text()).toContain("<h1>");
   });
 
+  test("homepage offers the demo video with captions and a poster", async ({ page, request }) => {
+    await page.goto("/");
+    const video = page.locator("#video video");
+    await expect(video).toBeVisible();
+    for (const path of [
+      await video.getAttribute("poster"),
+      await video.locator("source").getAttribute("src"),
+      await video.locator("track").getAttribute("src"),
+    ]) {
+      const res = await request.head(path ?? "");
+      expect(res.status(), `${path}`).toBe(200);
+    }
+  });
+
   test("homepage exposes a working 1200×630 social preview card", async ({ page, request }) => {
     await page.goto("/");
     const ogImage = await page.locator('meta[property="og:image"]').first().getAttribute("content");
