@@ -5,6 +5,7 @@ import {
   TELEGRAM_MAX_MESSAGE_LENGTH,
   telegramDispatchSchema,
 } from "@/lib/telegram-schema";
+import { makeFakeBotToken } from "../fixtures/telegram";
 
 describe("telegramDispatchSchema", () => {
   it("accepts omitted credentials for simulated CAP broadcast mode", () => {
@@ -22,7 +23,7 @@ describe("telegramDispatchSchema", () => {
 
   it("accepts well-formed BotFather tokens and numeric or @channel chat IDs", () => {
     const parsed = telegramDispatchSchema.safeParse({
-      botToken: "123456789:AAH_valid_bot_token_1234567890abcd",
+      botToken: makeFakeBotToken(),
       chatId: "-1001234567890",
       message: "Evacuate via NH-58 bypass",
     });
@@ -30,7 +31,7 @@ describe("telegramDispatchSchema", () => {
     expect(parsed.success).toBe(true);
 
     const channelParsed = telegramDispatchSchema.safeParse({
-      botToken: "123456789:AAH_valid_bot_token_1234567890abcd",
+      botToken: makeFakeBotToken(),
       chatId: "@aegisflood_alerts",
     });
     expect(channelParsed.success).toBe(true);
@@ -44,7 +45,7 @@ describe("telegramDispatchSchema", () => {
     expect(badToken.success).toBe(false);
 
     const badChat = telegramDispatchSchema.safeParse({
-      botToken: "123456789:AAH_valid_bot_token_1234567890abcd",
+      botToken: makeFakeBotToken(),
       chatId: "bad chat id!",
     });
     expect(badChat.success).toBe(false);

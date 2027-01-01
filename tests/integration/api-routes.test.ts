@@ -6,8 +6,9 @@ import { GET as getApiDocs } from "@/app/api-docs/route";
 import { GET as getIndexNowKey } from "@/app/indexnow-key.txt/route";
 import { GET as getLlmsTxt } from "@/app/llms.txt/route";
 import { resetTelegramRateLimitStore, TELEGRAM_RATE_LIMIT_MAX } from "@/lib/telegram-schema";
+import { makeFakeBotToken } from "../fixtures/telegram";
 
-const VALID_TOKEN = "123456789:AAH_test_token_value_1234567890abcd";
+const VALID_TOKEN = makeFakeBotToken();
 const VALID_CHAT_ID = "-1001234567890";
 
 function makeJsonRequest(body: unknown, ip = "203.0.113.10"): Request {
