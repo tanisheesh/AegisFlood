@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" width="64" height="64" alt="AegisFlood logo">
+  <img src="docs/assets/logo.svg" width="64" height="64" alt="AegisFlood logo">
 </p>
 
 <h1 align="center">AegisFlood</h1>
@@ -19,16 +19,16 @@
 <p align="center">
   <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/AegisFlood/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
   <a href="https://github.com/tanisheesh/AegisFlood/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/AegisFlood/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-FF4D00?style=flat-square" alt="License"></a>
-  <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
-  <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <br>
   <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Espressif-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3">
   <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-FF4D00?style=flat-square" alt="License"></a>
+  <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+  <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <img src="https://komarev.com/ghpvc/?username=tanisheesh-AegisFlood&style=flat-square&color=06b6d4&label=views" alt="Views">
 </p>
 
 ---
@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/a2830d12-ca8e-4b35-bd40-76b5b805854b
 | Evacuation graph $G(V, E)$ | `13` vertices (`4` zones, `6` junctions, `3` shelters) · `17` edges | [`src/lib/road-graph-config.ts`](src/lib/road-graph-config.ts) |
 | Edge submergence pruning | `3.2×` weight within `0.65 m` of flood · `w(e) = ∞` at submerge | [`src/lib/dijkstra-router.ts`](src/lib/dijkstra-router.ts) |
 | Alert API guardrails | Zod validation · `4,096`-char cap · `10 req/60s` IP limit · `10s` timeout | [`src/lib/telegram-schema.ts`](src/lib/telegram-schema.ts) |
-| Automated test suite | `29` Vitest unit/API tests + `18` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
+| Automated test suite | `33` Vitest unit/API tests + `22` Playwright E2E, SEO & WCAG AA checks | [`tests/`](tests/) |
 | Edge hardware radio & power | `865 MHz` LoRa (`168 dB`, `+20 dBm`, `< 200 ms` failover) · `14–18d` autonomy | [`src/lib/firmware-spec.ts`](src/lib/firmware-spec.ts) |
 
 ---
@@ -119,7 +119,7 @@ Upgrade the 1D cross-sectional Saint-Venant solver to a 2D shallow-water WebGPU 
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

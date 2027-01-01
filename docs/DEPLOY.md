@@ -85,10 +85,10 @@ curl -s -o /dev/null -w "404 check -> %{http_code}\n" "https://aegisflood.tanish
 # 3. Submit sitemap & IndexNow ping after deploy
 ..\setup-toolkit\scripts\setup-search-indexing.ps1 -SiteUrl "https://aegisflood.tanisheesh.in"
 
-# 3. Verify Vercel security headers are active
+# 4. Verify Vercel security headers are active
 curl -sI https://aegisflood.tanisheesh.in | grep -iE "x-frame-options|x-content-type-options|strict-transport-security|referrer-policy|permissions-policy"
 
-# 4. Verify simulated CAP fallback (200) and Zod validation guard (400)
+# 5. Verify simulated CAP fallback (200) and Zod validation guard (400)
 curl -fsS -X POST https://aegisflood.tanisheesh.in/api/telegram \
   -H "Content-Type: application/json" \
   -d '{"message":"SMOKE_CHECK"}'
@@ -138,7 +138,7 @@ curl -s -o /dev/null -w "invalid token -> %{http_code}\n" -X POST https://aegisf
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

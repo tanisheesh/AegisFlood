@@ -8,7 +8,7 @@
 ## Prerequisites & Versions
 
 - **Node.js `22+`** (CI runs Node `22`; verified locally on Node `26.x`)
-- **pnpm `10+`** (repository lockfile uses `pnpm-lock.yaml`; enable via `corepack enable` or `npm i -g pnpm@10`)
+- **pnpm `12`** (the version CI uses; install with `npm i -g pnpm@12`)
 - **Optional:** Arduino IDE `2.x` or PlatformIO + `WiFi.h`, `PubSubClient.h`, `SPI.h`, `LoRa.h` (only if flashing the `.ino` sketch to physical ESP32-S3 hardware)
 - **Optional:** A Telegram Bot Token from `@BotFather` (only if testing live mobile push delivery via `/api/telegram`)
 
@@ -83,8 +83,8 @@ pnpm run lint          # biome lint
 pnpm run format:check  # biome format
 pnpm run typecheck     # tsc --noEmit
 pnpm run build         # next build (Turbopack)
-pnpm test              # vitest run (29 unit + API integration tests)
-pnpm run test:e2e      # playwright test (18 desktop/mobile smoke + SEO/footer + WCAG AA a11y checks)
+pnpm test              # vitest run (33 unit + API integration tests)
+pnpm run test:e2e      # playwright test (22 desktop/mobile smoke + SEO/footer + WCAG AA a11y checks)
 ```
 
 *(First-time E2E browser install: `npx playwright install --with-deps`. If `coderabbit` CLI is installed: `coderabbit review --agent --uncommitted`.)*
@@ -103,7 +103,7 @@ pnpm run test:e2e      # playwright test (18 desktop/mobile smoke + SEO/footer +
 
 | Symptom / Exact Error | Root Cause | Fix |
 |---|---|---|
-| `pnpm: command not found` | `pnpm` not enabled in current Node toolchain | Run `corepack enable` (Node 22+) or `npm install -g pnpm@10` |
+| `pnpm: command not found` | `pnpm` not enabled in current Node toolchain | Run `npm install -g pnpm@12` |
 | `ERR_PNPM_OUTDATED_LOCKFILE` on install | `package.json` and `pnpm-lock.yaml` out of sync | Run `pnpm install` (without `--frozen-lockfile`) if testing local dep changes |
 | `400 VALIDATION_ERROR` from `/api/telegram` | Token, chat ID, or message (`> 4,096` chars) failed Zod schema | Supply BotFather `<id>:<token>` format and numeric/`@channel` chat ID |
 | `429 RATE_LIMITED` from `/api/telegram` | Exceeded `10 requests / 60s` sliding-window IP cap | Wait for `Retry-After` seconds before retrying |
@@ -125,7 +125,7 @@ See [DEPLOY.md](DEPLOY.md) for production hosting on Vercel, security headers, s
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

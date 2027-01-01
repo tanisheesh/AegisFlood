@@ -91,10 +91,10 @@
 
 | Option | TS 7.0 Support | Lint + Format Speed | Dependency Footprint | Verdict |
 |---|---|---|---|---|
-| **Biome `2.6.8` (`lint` + `format:check`)** | Native TS 7 / React 19 / Tailwind CSS 4 | `< 100 ms` across 53 files | `2` packages | ✅ **Chosen** |
+| **Biome (`lint` + `format:check`)** | Native TS 7 / React 19 / Tailwind CSS 4 | `< 100 ms` across 68 files | `2` packages | ✅ **Chosen** |
 | ESLint + `eslint-config-next` + Prettier | Fails on TS 7.0 (`typescript-eslint` incompatible) | `2–5 s` | `300+` packages | ❌ Rejected |
 
-**Decision & Reason:** Adopt Biome `2.6.8` in `biome.json` for unified linting (`noDoubleEquals`, `noExplicitAny`, `noUnusedImports`, `useImportType`) and formatting (`pnpm run lint` and `pnpm run format:check`), running in under `100 ms` locally and in GitHub Actions CI.
+**Decision & Reason:** Adopt Biome in `biome.json` for unified linting (`noDoubleEquals`, `noExplicitAny`, `noUnusedImports`, `useImportType`) and formatting (`pnpm run lint` and `pnpm run format:check`), running in under `100 ms` locally and in GitHub Actions CI.
 
 **Tradeoff Accepted:** Next.js-specific ESLint rules (`@next/eslint-plugin-next`) are not executed until `typescript-eslint` supports TS 7.x; mitigated by Next.js Turbopack build checks and Playwright smoke tests.
 
@@ -126,7 +126,7 @@
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

@@ -2,17 +2,17 @@
 
 ---
 
-## 1. Stack & Runtime Versions
+## 1. Stack & Runtime
 
-| Layer | Technology & Exact Version | Runtime / Region / Notes |
+| Layer | Technology | Runtime / Region / Notes |
 |---|---|---|
-| Framework | Next.js `16.4.5` (App Router, Turbopack) · TypeScript `7.0.2` | Node `22.x` · Vercel `bom1` (`aegisflood.tanisheesh.in`) |
-| UI & Styling | React `19.3.1` · Tailwind CSS `4.3.3` · `lucide-react 1.69.0` | CSS custom properties (`globals.css`, `#FF4D00` signal, WCAG 2.1 AA) |
+| Framework | Next.js (App Router, Turbopack) · TypeScript | Node `22.x` · Vercel `bom1` (`aegisflood.tanisheesh.in`) |
+| UI & Styling | React · Tailwind CSS · `lucide-react` | CSS custom properties (`globals.css`, `#FF4D00` signal, WCAG 2.1 AA) |
 | Simulation & Graph Engine | Pure TypeScript (`src/lib/hydrology-*.ts`, `src/lib/dijkstra-router.ts`) | Client-side deterministic loop (`1x` / `2x` / `4x`), zero DB |
-| Alert & Health API | Next.js Route Handlers (`POST /api/telegram`, `GET /api/health`) · Zod `4.6.7` | Sliding-window IP rate limit (`10/60s`) · `10s` `AbortSignal.timeout` |
+| Alert & Health API | Next.js Route Handlers (`POST /api/telegram`, `GET /api/health`) · Zod | Sliding-window IP rate limit (`10/60s`) · `10s` `AbortSignal.timeout` |
 | Edge Reference Firmware | C/C++ (`WiFi.h`, `PubSubClient.h`, `SPI.h`, `LoRa.h`) | ESP32-S3 (`240 MHz`) + SX1276 `865 MHz` LoRa + JSN-SR04T |
 | Audio Synthesis | Browser Web Audio API (`src/hooks/use-tactical-audio.ts`) | User-gated `SYNTH ON` sawtooth alert tone with safe fallback banner |
-| Testing & Security | Biome `2.6.8` · Vitest `5.1.1` · Playwright `1.65.1` · `@axe-core/playwright 4.14.0` · CodeQL · Gitleaks | Enforced on every PR via `.github/workflows/` + `vercel.json` headers |
+| Testing & Security | Biome · Vitest · Playwright · `@axe-core/playwright` · CodeQL · Gitleaks | Enforced on every PR via `.github/workflows/` + `vercel.json` headers |
 
 ---
 
@@ -98,11 +98,13 @@ src/
     firmware-spec.ts / esp32-sketch.ts / landing-spec.ts
     telegram-schema.ts       Zod dispatch schema + sliding-window IP rate limiter
     file-export.ts           Shared CSV formatter & Blob download helper
+    status-colors.ts         Shared station status color map
     site-config.ts           NEXT_PUBLIC_SITE_URL origin resolver
     aegisflood-data.ts       Barrel re-export for domain modules
 tests/
-  unit/                      Vitest unit suites (dijkstra, hydrology/Kalman, telegram schema)
+  unit/                      Vitest unit suites (dijkstra, hydrology/Kalman, telegram schema, token-literal guard)
   integration/               Vitest API route integration tests (/api/health, /api/telegram)
+  fixtures/                  Runtime-built fake Telegram token
   e2e/smoke.spec.ts          Playwright desktop (1280px) + mobile (375px) + axe-core WCAG AA
 ```
 
@@ -316,7 +318,7 @@ erDiagram
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 

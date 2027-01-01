@@ -2,6 +2,8 @@
 
 All notable changes to **AegisFlood** are documented here.
 
+This format is based on [Keep a Changelog](https://keepachangelog.com), and versions have two numbers: `MAJOR.MINOR`, starting at `1.0`.
+
 ---
 
 ## [Unreleased]
@@ -12,10 +14,20 @@ All notable changes to **AegisFlood** are documented here.
 - Added hosted portfolio site shell: dynamic `SiteFooter` (`src/components/ui/site-footer.tsx`) with live `/api/health` status check, Sponsor & Buy Me a Coffee links, grounded `/privacy` and `/terms` pages, real HTTP `404` (`not-found.tsx`), error boundary (`error.tsx`), `ACCESSIBILITY.md`, and `.github/FUNDING.yml`
 - Embedded `AegisFlood-Demo.mp4` launch demo video in `README.md`
 - Upgraded `GET /api/health` to standard `{ status: "ok", ok: true, service, version, uptimeSeconds, timestamp, checks }` contract with `Cache-Control: no-store, max-age=0`
-- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `29` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `18` Playwright E2E, SEO, footer & `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
+- Added 4-layer automated test and quality suite: Biome (`lint` + `format:check`), `33` Vitest unit & API integration tests (`tests/unit/`, `tests/integration/`), and `22` Playwright E2E, SEO, footer & `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1280px`) and mobile (`375px`)
 - Added `NEXT_PUBLIC_SITE_URL` origin resolution (`src/lib/site-config.ts`) across metadata, `robots.ts`, `sitemap.ts`, and `llms.txt`
 
+### 🎊 Improved
+- Made `/api-docs` readable for crawlers without JavaScript (description, canonical, endpoint list) and allowed `/api/openapi.json` in `robots.txt`
+- Shortened page titles to under 60 characters and fitted descriptions to 150–160 characters
+
+### 🐛 Fixed
+- Fixed the digital twin advancing its Kalman filters twice per tick and logging every alert twice in React development mode
+- Fixed the dependency auto-merge workflow failing when it labels an update whose CI failed
+- Corrected the `/network` description, which called the ultrasonic JSN-SR04T sensor a radar
+
 ### 🔒 Security
+- Replaced Telegram-token-shaped test strings with values built at runtime, and added a test that blocks new ones
 - Hardened `POST /api/telegram` with Zod boundary validation (`src/lib/telegram-schema.ts`), `4,096`-char message cap, sliding-window IP rate limiting (`10 req/60s` → `429`), `10s` `AbortSignal.timeout` (`504`), and sanitized upstream error mapping (`502`)
 - Added baseline HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) in `vercel.json`
 - Upgraded CI/CD security scanning with CodeQL (`codeql.yml`), Gitleaks (`secret-scan.yml`), Dependency Review (`dependency-review.yml`), and Renovate automated dependency/OSV patching
@@ -28,11 +40,11 @@ All notable changes to **AegisFlood** are documented here.
 
 ### 👆 Dependencies
 - Added `zod`, `@biomejs/biome`, `vitest`, `@playwright/test`, and `@axe-core/playwright`
-- Updated GitHub Actions and minor/patch npm dependencies (`b437179`, `4858582`)
+- Updated GitHub Actions and minor/patch npm dependencies, including Next.js, TypeScript, Biome, and Playwright
 
 ---
 
-## [1.0.0] — 2026-11-03
+## [1.0] — 2026-11-03
 
 ### ✨ Added
 - 5-Node River Basin Hydrological Digital Twin (`NODE-01 Devprayag` to `NODE-05 Roorkee`) with 1D Saint-Venant kinematic wave propagation and Manning open-channel discharge solver
@@ -45,8 +57,8 @@ All notable changes to **AegisFlood** are documented here.
 
 ---
 
-[Unreleased]: https://github.com/tanisheesh/AegisFlood/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/tanisheesh/AegisFlood/releases/tag/v1.0.0
+[Unreleased]: https://github.com/tanisheesh/AegisFlood/compare/v1.0...HEAD
+[1.0]: https://github.com/tanisheesh/AegisFlood/releases/tag/v1.0
 
 ---
 
@@ -55,7 +67,7 @@ All notable changes to **AegisFlood** are documented here.
 <h3>Tanish Poddar</h3>
 
 <a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
-<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
 <a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 
