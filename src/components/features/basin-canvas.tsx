@@ -2,12 +2,8 @@
 
 import { BasinGraphOverlay } from "@/components/features/basin-graph-overlay";
 import { StationSelectorBar } from "@/components/features/station-selector-bar";
-import type {
-  ComputedEvacuationRoute,
-  NodeAlertStatus,
-  NodeLiveState,
-  RoadEdgeStatus,
-} from "@/lib/aegisflood-data";
+import type { ComputedEvacuationRoute, NodeLiveState, RoadEdgeStatus } from "@/lib/aegisflood-data";
+import { STATUS_HEX } from "@/lib/status-colors";
 
 interface BasinCanvasProps {
   nodesState: NodeLiveState[];
@@ -22,13 +18,6 @@ interface BasinCanvasProps {
   showEvacGraph: boolean;
   showLoraMesh: boolean;
 }
-
-const STATUS_HEX: Record<NodeAlertStatus, string> = {
-  CRITICAL: "#ff2a2a",
-  WARNING: "#ff5500",
-  WATCH: "#ffb300",
-  NOMINAL: "#00e676",
-};
 
 const ELEVATION_CONTOURS = [
   { x: 110, label: "800m ASL // HEADWATER GORGE" },

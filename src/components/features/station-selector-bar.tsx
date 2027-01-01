@@ -1,13 +1,7 @@
 "use client";
 
-import type { NodeAlertStatus, NodeLiveState } from "@/lib/aegisflood-data";
-
-const STATUS_HEX: Record<NodeAlertStatus, string> = {
-  CRITICAL: "#ff2a2a",
-  WARNING: "#ff5500",
-  WATCH: "#ffb300",
-  NOMINAL: "#00e676",
-};
+import type { NodeLiveState } from "@/lib/aegisflood-data";
+import { STATUS_HEX } from "@/lib/status-colors";
 
 interface StationSelectorBarProps {
   nodesState: NodeLiveState[];
