@@ -66,6 +66,19 @@ describe("OpenAPI, API Docs, llms.txt & IndexNow routes", () => {
     expect(html).toContain("@scalar/api-reference");
   });
 
+  it("gives crawlers without JavaScript a description, canonical, and every endpoint", async () => {
+    const html = await getApiDocs().text();
+    expect(html).toMatch(/<meta name="description" content="[^"]{150,160}"/);
+    expect(html).toMatch(/<link rel="canonical" href="https?:\/\/[^"]+\/api-docs"/);
+
+    const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? "";
+    expect(noscript).toContain("<h1>");
+    const spec = await (await getOpenApi()).json();
+    for (const endpoint of Object.keys(spec.paths)) {
+      expect(noscript).toContain(endpoint);
+    }
+  });
+
   it("serves AI search markdown index at /llms.txt", async () => {
     const res = getLlmsTxt();
     expect(res.status).toBe(200);

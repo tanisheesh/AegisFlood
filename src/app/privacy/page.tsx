@@ -5,7 +5,7 @@ import Navbar from "@/components/navbar";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How AegisFlood handles stateless hydrological simulations, transient Telegram alert requests, hosting logs, and privacy inquiries.",
+    "How AegisFlood handles your data: simulations run in your browser, Telegram credentials are forwarded once and never stored, and there are no tracking cookies.",
   alternates: { canonical: "/privacy" },
 };
 

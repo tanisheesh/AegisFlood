@@ -3,6 +3,9 @@ import { getSiteUrl } from "@/lib/site-config";
 import "./globals.css";
 
 const SITE_URL = getSiteUrl();
+const SITE_TITLE = "River Flood Early Warning Digital Twin | AegisFlood";
+const SITE_DESCRIPTION =
+  "Simulate a 5-node river basin in your browser: Kalman-filtered water levels, flood wave forecasts up to 2 hours ahead, and evacuation routes that avoid floods.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,11 +18,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AegisFlood — IoT Hydrological Digital Twin & Edge-AI Early Warning System",
+    default: SITE_TITLE,
     template: "%s | AegisFlood",
   },
-  description:
-    "Interactive 5-Node River Basin Hydrological Digital Twin, In-Browser ESP32-S3 Edge Kalman Filter Patcher, Saint-Venant Kinematic Wave Forecaster, and Dynamic Dijkstra Safe Evacuation Workbench (ESP32-S3 + 24GHz Radar/JSN-SR04T + SX1276 865MHz LoRaWAN Mesh).",
+  description: SITE_DESCRIPTION,
   applicationName: "AegisFlood",
   authors: [{ name: "Tanish Poddar", url: "https://tanisheesh.in" }],
   creator: "Tanish Poddar",
@@ -41,15 +43,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "AegisFlood",
-    title: "AegisFlood — IoT Hydrological Digital Twin & Edge-AI Early Warning System",
-    description:
-      "Static water-level alarms trigger only after embankments breach. AegisFlood simulates a 5-node river basin mesh with 1D Edge Kalman debris filtering, Saint-Venant kinematic wave forecasting, and dynamic Dijkstra evacuation routing.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AegisFlood — IoT Hydrological Digital Twin & Edge-AI Early Warning System",
-    description:
-      "5-Node River Basin Digital Twin: ESP32-S3 1D Kalman Filter + Saint-Venant Kinematic Wave Forecaster + Dijkstra Safe Route Engine + 865MHz LoRaWAN Failover.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     creator: "@tanisheeshh",
   },
   robots: {
@@ -102,7 +102,9 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen overflow-x-hidden antialiased selection:bg-[#ff4d00] selection:text-black">

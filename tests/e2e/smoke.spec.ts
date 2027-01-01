@@ -30,6 +30,13 @@ test.describe("smoke, layout, SEO, and accessibility", () => {
       expect(response).not.toBeNull();
       expect(response?.status()).toBeLessThan(400);
 
+      const title = await page.title();
+      expect(title.length).toBeLessThan(60);
+      const description = await page.locator('meta[name="description"]').getAttribute("content");
+      expect(description?.length).toBeGreaterThanOrEqual(150);
+      expect(description?.length).toBeLessThanOrEqual(160);
+      await expect(page.locator("h1")).toHaveCount(1);
+
       const hasHorizontalOverflow = await page.evaluate(() => {
         return document.documentElement.scrollWidth > window.innerWidth;
       });
@@ -69,6 +76,7 @@ test.describe("smoke, layout, SEO, and accessibility", () => {
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt).not.toMatch(/^Disallow:\s*\/\s*$/m);
     expect(robotsTxt).toContain("GPTBot");
+    expect(robotsTxt).toContain("Allow: /api/openapi.json");
 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
@@ -79,6 +87,36 @@ test.describe("smoke, layout, SEO, and accessibility", () => {
 
     const notFoundRes = await request.get("/definitely-not-a-page-404-check");
     expect(notFoundRes.status()).toBe(404);
+  });
+
+  test("crawlers can read the API docs without JavaScript", async ({ request }) => {
+    const docsRes = await request.get("/api-docs");
+    expect(docsRes.status()).toBe(200);
+    expect(await docsRes.text()).toContain("<h1>");
+  });
+
+  test("homepage exposes a working 1200×630 social preview card", async ({ page, request }) => {
+    await page.goto("/");
+    const ogImage = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+    expect(ogImage, "missing og:image (add src/app/opengraph-image.tsx)").toBeTruthy();
+    await expect(page.locator('meta[property="og:image:width"]').first()).toHaveAttribute(
+      "content",
+      "1200",
+    );
+    await expect(page.locator('meta[property="og:image:height"]').first()).toHaveAttribute(
+      "content",
+      "630",
+    );
+    await expect(page.locator('meta[name="twitter:card"]').first()).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+
+    // og:image is absolute on the production domain (metadataBase); fetch the same path locally.
+    const { pathname, search } = new URL(ogImage ?? "", page.url());
+    const imageRes = await request.get(`${pathname}${search}`);
+    expect(imageRes.status()).toBe(200);
+    expect(imageRes.headers()["content-type"]).toContain("image/");
   });
 
   test("footer renders dynamic year, author/support/legal links, and live system status", async ({

@@ -5,7 +5,7 @@ import Navbar from "@/components/navbar";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of use, acceptable use policy, simulation disclaimer, and GPL-3.0 open-source licensing for AegisFlood.",
+    "Terms of use for AegisFlood: acceptable use of the API, the GPL-3.0 license, and why this simulation must never replace official NDMA, IMD or CWC warnings.",
   alternates: { canonical: "/terms" },
 };
 
