@@ -40,7 +40,7 @@ export function NodeSchematic({ activeFault, faultCode }: NodeSchematicProps) {
             fontWeight="bold"
             fontFamily="IBM Plex Mono"
           >
-            MOD_05 // SOLAR MPPT + LiFePO4
+            MOD_05 // SOLAR + LiFePO4
           </text>
           <text x="38" y="75" fill="#f2efe9" fontSize="10" fontFamily="IBM Plex Mono">
             20W Panel → 6.4V 6000mAh
@@ -69,7 +69,7 @@ export function NodeSchematic({ activeFault, faultCode }: NodeSchematicProps) {
             fontWeight="bold"
             fontFamily="IBM Plex Mono"
           >
-            MOD_01 // ESP32-S3 EDGE MCU
+            MOD_01 // ESP32-S3 MCU
           </text>
           <text x="292" y="158" fill="#f2efe9" fontSize="10" fontFamily="IBM Plex Mono">
             Dual-Core Xtensa LX7 @ 240MHz
@@ -78,7 +78,7 @@ export function NodeSchematic({ activeFault, faultCode }: NodeSchematicProps) {
             • 1D Kalman Filter (Q=0.008)
           </text>
           <text x="292" y="198" fill="#00e676" fontSize="10" fontFamily="IBM Plex Mono">
-            • 3.8σ Innovation Gate (R×65)
+            • 0.45 m Innovation Gate (R×65)
           </text>
           <text x="292" y="216" fill="#f2efe9" fontSize="10" fontFamily="IBM Plex Mono">
             • GPIO4/5: Sonar Trig/Echo
@@ -181,7 +181,7 @@ export function NodeSchematic({ activeFault, faultCode }: NodeSchematicProps) {
             SPI Bus: GPIO10 / 14 / 2
           </text>
           <text x="548" y="136" fill="#00e676" fontSize="10" fontFamily="IBM Plex Mono">
-            P2P Mesh Failover &lt; 200ms
+            Failover target: 200ms
           </text>
           <text x="548" y="154" fill="#ff4d00" fontSize="10" fontFamily="IBM Plex Mono">
             ADR SF9 · TDMA Slotted
@@ -204,7 +204,7 @@ export function NodeSchematic({ activeFault, faultCode }: NodeSchematicProps) {
             fontWeight="bold"
             fontFamily="IBM Plex Mono"
           >
-            MOD_06 // SIREN &amp; CAP GATEWAY
+            MOD_06 // SIREN &amp; CAP
           </text>
           <text x="548" y="265" fill="#f2efe9" fontSize="10" fontFamily="IBM Plex Mono">
             Opto-Relay GPIO21 → 115dB Horn

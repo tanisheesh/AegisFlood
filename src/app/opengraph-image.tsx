@@ -131,7 +131,7 @@ export default function OpenGraphImage() {
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: "34px", fontWeight: 900, color: "#00E676" }}>3.8σ GATE</span>
+          <span style={{ fontSize: "34px", fontWeight: 900, color: "#00E676" }}>0.45 m GATE</span>
           <span style={{ fontSize: "12px", color: "#88857E", letterSpacing: "0.1em" }}>
             1D KALMAN DEBRIS FILTER
           </span>

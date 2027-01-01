@@ -29,7 +29,7 @@ export function QuickstartPanel() {
     <div className="lg:col-span-6 bg-[#080808] flex flex-col justify-between min-w-0">
       <div>
         <div className="panel-header">
-          <span>PRODUCTION ARTIFACTS // FIRMWARE &amp; DIGITAL TWIN</span>
+          <span>REFERENCE ARTIFACTS // FIRMWARE &amp; DIGITAL TWIN</span>
           <button
             type="button"
             onClick={handleDownloadIno}

@@ -1,5 +1,5 @@
 export const FULL_ESP32_SKETCH = `// ============================================================================
-// AEGISFLOOD // PRODUCTION EDGE NODE FIRMWARE (ESP32-S3 + SX1276 LoRa + KALMAN)
+// AEGISFLOOD // REFERENCE EDGE NODE FIRMWARE (ESP32-S3 + SX1276 LoRa + KALMAN)
 // Node: NODE-03 (Rishikesh Triveni Basin) | MCU: ESP32-S3 @ 240 MHz
 // Features: 1D Kalman Filter, Innovation Gate Debris Rejection, LoRa Failover
 // ============================================================================

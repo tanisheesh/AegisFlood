@@ -13,7 +13,7 @@ export const EWS_STAGES = [
     id: "STAGE_02",
     code: "S02 // FILTER",
     label: "EDGE 1D KALMAN & INNOVATION GATE",
-    condition: "|r_k| > 3.8σ → R×65",
+    condition: "|r_k| > 0.45 m → R×65",
     action:
       "Executes a continuous 1D Kalman state estimator on the ESP32-S3. Instantaneous acoustic spikes (>0.45 m/s) caused by floating timber or debris trigger covariance inflation, preventing false community sirens.",
   },
@@ -73,7 +73,7 @@ export const TWELVE_STEPS = [
     phase: "1",
     state: "FILTER",
     title: "Innovation Gate Debris Rejection",
-    desc: "Computes innovation residual r_k = |z_k - x̂_k⁻|. If floating logs or foam cause r_k > 0.45 m (3.8σ), measurement noise R is dynamically scaled by 65x.",
+    desc: "Computes innovation residual r_k = |z_k - x̂_k⁻|. If floating logs or foam cause r_k > 0.45 m, measurement noise R is dynamically scaled by 65x.",
     hw: "Edge Anomaly Gate (Z-Score)",
   },
   {
@@ -143,7 +143,7 @@ export const HARDWARE_MODULES = [
     pins: "GPIO4 (Trig), GPIO5 (Echo), GPIO19 (Rain ISR), GPIO34 (Soil ADC), SPI (LoRa)",
     specs: [
       "Dual-Core Xtensa LX7 @ 240 MHz · 512 KB SRAM · Single-Precision FPU",
-      "Executes 1D Kalman Filter + Innovation Gate in < 45 µs per sample",
+      "Executes 1D Kalman Filter + Innovation Gate; design target < 45 µs per sample, not measured",
       "Hardware watchdog timer + deep-sleep solar power management",
     ],
   },
@@ -168,7 +168,7 @@ export const HARDWARE_MODULES = [
     specs: [
       "ISM Band: 865–867 MHz (India) · Link Budget: 168 dB · Line-of-Sight: 12–15 km",
       "Spreading Factor SF7–SF12 · +20 dBm PA output · CRC-16 packet integrity",
-      "Auto-activates multi-hop P2P relay within 200 ms of 4G-LTE MQTT disconnect",
+      "Multi-hop P2P relay after a 4G-LTE MQTT disconnect; design target < 200 ms, not measured",
     ],
   },
   {
@@ -190,7 +190,7 @@ export const HARDWARE_MODULES = [
     role: "Autonomous Off-Grid Monsoon Operation",
     pins: "SOLAR_IN: 18V 20W Panel | BATT: 6.4V LiFePO4 | BUCK: 5.0V & 3.3V LDO",
     specs: [
-      "2000+ cycle LiFePO4 chemistry with 14-day zero-sunlight autonomy",
+      "2000+ cycle LiFePO4 chemistry with a design target of 14 days without sunlight",
       "INA219 I2C high-side bus voltage & current telemetry monitor",
       "TVS diode surge protection against lightning-induced river bridge transients",
     ],

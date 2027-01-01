@@ -37,7 +37,7 @@ const NODE_FAULTS: Record<
     diagnosis:
       "Floating logs or dense storm foam pass beneath the bridge transducer, shortening echo return time t_echo from 35,000 µs to 23,000 µs (+2.05m instantaneous stage spike).",
     mitigation:
-      "Innovation Gate detects |z_k - x̂_k⁻| = 2.05m > 0.45m (3.8σ) and inflates measurement noise covariance R by 65x, rejecting the false siren.",
+      "Innovation Gate detects |z_k - x̂_k⁻| = 2.05m > 0.45m and inflates measurement noise covariance R by 65x, rejecting the false siren.",
   },
   cellular_blackout: {
     code: "FAULT_02",
@@ -67,7 +67,7 @@ const NODE_FAULTS: Record<
     diagnosis:
       "10+ days of dense cloud cover reduces 20W solar panel harvest below 1.2W while continuous 4G modem transmission draws 380 mA peaks.",
     mitigation:
-      "INA219 detects LiFePO4 bus < 6.05V and switches ESP32-S3 to adaptive duty cycling (wake 120 ms → sample + LoRa TX → deep sleep @ 14 µA), extending runtime to 18 days.",
+      "INA219 detects LiFePO4 bus < 6.05V and switches ESP32-S3 to adaptive duty cycling (wake 120 ms → sample + LoRa TX → deep sleep @ 14 µA), with a design target of 18 days of runtime.",
   },
 };
 
@@ -108,7 +108,7 @@ export default function NetworkPage() {
             </h1>
             <p className="text-xs sm:text-base text-[#88857e] mt-2 max-w-2xl leading-relaxed">
               Interactive edge station interconnect schematic, transducer &amp; telecom fault
-              simulator, and production ESP32-S3 C++ firmware with 1D Kalman debris rejection.
+              simulator, and reference ESP32-S3 C++ firmware with 1D Kalman debris rejection.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -229,7 +229,7 @@ export default function NetworkPage() {
           <div className="lg:col-span-7 bg-[#080808] flex flex-col justify-between min-w-0">
             <div>
               <div className="panel-header">
-                <span>PRODUCTION SKETCH // AegisFlood_ESP32S3_Edge_Kalman_Node.ino</span>
+                <span>REFERENCE SKETCH // AegisFlood_ESP32S3_Edge_Kalman_Node.ino</span>
                 <button
                   type="button"
                   onClick={handleCopyCode}

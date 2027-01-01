@@ -5,7 +5,7 @@ export const QUICKSTART_TABS = {
 // JSN-SR04T/Radar: GPIO4/5 | Rain ISR: GPIO19 | SX1276 LoRa: SPI (865 MHz)
 float stepEdgeKalman(float rawStageM, bool &anomalyRejected, float &residualM) {
   residualM = fabs(rawStageM - kf.x);
-  anomalyRejected = (residualM > 0.45f); // 3.8σ Innovation Gate (Debris Reject)
+  anomalyRejected = (residualM > 0.45f); // 0.45 m Innovation Gate (Debris Reject)
   kf.p = kf.p + 0.008f;                  // Prior covariance update
   float effectiveR = anomalyRejected ? (0.080f * 65.0f) : 0.080f;
   kf.k = kf.p / (kf.p + effectiveR);
@@ -77,7 +77,7 @@ export const LANDING_KPIS = [
     sub: "Devprayag (830m) → Roorkee Delta (268m)",
   },
   {
-    num: "3.8σ GATE",
+    num: "0.45 M GATE",
     label: "1D KALMAN DEBRIS REJECTION",
     sub: "Blocks +2.0m floating timber sonar spikes",
   },
@@ -124,7 +124,7 @@ export const BENCHMARK_ROWS = [
   {
     arch: "AEGISFLOOD (EDGE-KALMAN + MESH)",
     sensing: "5-Node Radar + Rain + Soil Fusion",
-    debrisImmunity: "1D KALMAN 3.8σ INNOVATION GATE",
+    debrisImmunity: "1D KALMAN 0.45 M INNOVATION GATE",
     leadTime: "+15m TO +120m KINEMATIC WAVE",
     evacuation: "DYNAMIC DIJKSTRA G(V,E)",
     backhaul: "4G-MQTT + 865MHz LORA MESH",
