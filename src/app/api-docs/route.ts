@@ -3,6 +3,8 @@ import { getSiteUrl } from "@/lib/site-config";
 const DESCRIPTION =
   "API reference for AegisFlood: check the service health and send ITU-T CAP v1.2 flood alerts, simulated by default or live through your own Telegram bot.";
 
+const SITE_URL = getSiteUrl();
+
 const HTML = `<!doctype html>
 <html lang="en">
   <head>
@@ -10,7 +12,14 @@ const HTML = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>API Docs | AegisFlood</title>
     <meta name="description" content="${DESCRIPTION}" />
-    <link rel="canonical" href="${getSiteUrl()}/api-docs" />
+    <link rel="canonical" href="${SITE_URL}/api-docs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="API Docs | AegisFlood" />
+    <meta property="og:description" content="${DESCRIPTION}" />
+    <meta property="og:url" content="${SITE_URL}/api-docs" />
+    <meta property="og:image" content="${SITE_URL}/opengraph-image" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${SITE_URL}/twitter-image" />
   </head>
   <body>
     <noscript>

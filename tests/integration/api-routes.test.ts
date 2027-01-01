@@ -70,6 +70,8 @@ describe("OpenAPI, API Docs, llms.txt & IndexNow routes", () => {
     const html = await getApiDocs().text();
     expect(html).toMatch(/<meta name="description" content="[^"]{150,160}"/);
     expect(html).toMatch(/<link rel="canonical" href="https?:\/\/[^"]+\/api-docs"/);
+    expect(html).toMatch(/property="og:image" content="https?:\/\/[^"]+\/opengraph-image"/);
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
 
     const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? "";
     expect(noscript).toContain("<h1>");
